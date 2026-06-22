@@ -1,0 +1,902 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading nav navbar-default">
+                    <ul class="nav nav-tabs">
+                        <li class="active">
+                            <a data-toggle="tab" href="/#gestion"> Gestión</a>
+                        </li>
+                        <li>
+                            <a data-toggle="tab" href="/#Kpis"> Seguimiento y auditoría</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane fade in active" id="gestion">
+                    <div class="panel panel-default">
+                        <div class="panel-heading nav navbar-default">
+                            <ul class="nav nav-tabs">
+                                <li class="active">
+                                    <a data-toggle="tab" href="/#home">
+                                        <i aria-hidden="true" class="fa fa-television"></i>
+                                        <i aria-hidden="true" class="fa fa-phone-square"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <div class="dameTarea" style="margin-left: 10px;margin-top: 5px;">
+                                        <button class="btn btn-sm btn-info" ng-click="damePedido()">
+                                            Dame Contingencia <i aria-hidden="true" class="fa fa-briefcase"></i>
+                                        </button>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="dameTarea" style="margin-left: 10px;margin-top: 10px;">
+                                        <button class="btn btn-default btn-xs" data-toggle="tooltip" ng-click="gestioncontingencias()" ng-disabled="loading" tooltip-placement="let" type="button" uib-tooltip="Actualizar">
+                                            <i aria-hidden="true" class="fa fa-refresh"></i>
+                                        </button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane fade in active" id="home">
+                                <div class="panel-default">
+
+                                    <div ng-show="!haypedidoTV && contingenciesDataTV.length == 0">
+                                        <div class="jumbotron">
+                                            <h3>Gestión Contingencias</h3>
+                                            <h5>{{mensaje}}</h5>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive" ng-show="haypedidoTV || contingenciesDataTV.length > 0">
+                                        <table class="table small table-hover table-condensed table-bordered animated bounceInRight">
+                                            <thead class="table-header">
+                                                <tr>
+                                                    <th ng-if="perfil === '11' || perfil === '16'">Marcar</th>
+                                                    <th>Login</th>
+                                                    <th>Tarea</th>
+                                                    <th>Pedido</th>
+                                                    <th>Mac Entra</th>
+                                                    <th>Mac Sale</th>
+                                                    <!-- <th>Paquetes</th> -->
+                                                    <!-- <th>Perfil</th> -->
+                                                    <th>Ciudad</th>
+                                                    <th>Proceso</th>
+                                                    <th>Acción</th>
+                                                    <th>Fecha</th>
+                                                    <th>Producto</th>
+                                                    <!-- <th>Tipo equipo</th> -->
+                                                    <th>Region</th>
+                                                    <th>Acepta/Rechazo</th>
+                                                    <th>Tipificación</th>
+                                                    <th>TaskType</th>
+                                                    <th>Obser.</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-class="{  'danger' : data.counter > 3}" ng-repeat="data in contingenciasTV | orderBy : 'horagestion' : false track by $index ">
+                                                    <td ng-if="perfil === '11' || perfil === '16'">
+                                                        <div>
+                                                            <input id="bloqueo" name="bloqueo" ng-change="marcarEngestion(data)" ng-model="data.bloqueo" ng-show="data.bloqueo != 1" type="checkbox">
+                                                            <div class="loadingio-spinner-ellipsis-3nun7cb96ao" ng-show="data.bloqueo == 1">
+                                                                <div class="ldio-pettsxrv7wj">
+                                                                    <div></div>
+                                                                    <div></div>
+                                                                    <div></div>
+                                                                    <div></div>
+                                                                    <div></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+
+                                                    <td ng-if="perfil == '11'">
+                                                        <span ng-class="{'label label-primary label-xsmall': data.engestion == 1}" ng-show="data.engestion == 1">{{data.logincontingencia}}</span>
+                                                        <span ng-show="data.engestion != 1"></span>
+                                                    </td>
+                                                    <td ng-if="perfil != '11'">
+                                                        <span ng-class="{'label label-primary label-xsmall': data.engestion == 1, 'label label-primary label-xsmall': data.logincontingencia != galletainfo.login}" ng-show="data.logincontingencia != galletainfo.login && data.engestion == 1">
+                                                            En gestión
+                                                        </span>
+                                                        <span ng-class="{'label label-primary label-xsmall': data.engestion == 1}" ng-show="data.logincontingencia == galletainfo.login && data.engestion == 1">{{data.logincontingencia}}</span>
+                                                        <span ng-show="data.logincontingencia != galletainfo.login && data.engestion != 1"></span>
+                                                    </td>
+
+                                                    <!-- Fin ocultar el login gestión -->
+                                                    <td>
+                                                        <div style="display: flex; align-items: center; gap: 1px; height: 100%;">
+                                                            <button class="btn btn-default btn-xs" id=tv{{$index}} ng-click="CopyPortaPapeles(data.tarea)" tooltip-placement="top" type="button" uib-tooltip="Copiar tarea">
+                                                                {{data.tarea}}
+                                                            </button>
+                                                            <i aria-hidden="true" class="fa fa-info-circle" ng-click="bb8(data.pedido)" tooltip-placement="top" uib-tooltip="Datos bb8"></i>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <button class="btn btn-default btn-xs" id=tv{{$index}} ng-click="CopyPortaPapeles(data.pedido)" tooltip-placement="top" type="button" uib-tooltip="Copiar pedido">
+                                                            {{data.pedido}}
+                                                        </button>
+                                                    </td>
+                                                    <td>{{data.macEntra}}</td>
+                                                    <td>{{data.macSale}}</td>
+                                                    <!-- <td>{{data.paquetes}}</td> -->
+                                                    <!-- <td>{{data.perfil}}</td> -->
+                                                    <td>{{data.ciudad}}</td>
+                                                    <td>{{data.proceso}}</td>
+                                                    <td>{{data.accion}}</td>
+                                                    <td>{{data.horagestion}}</td>
+                                                    <td>{{data.producto}}</td>
+                                                    <!-- <td>{{data.tipoEquipo}}</td> -->
+                                                    <td>{{data.region}}</td>
+                                                    <td>
+                                                        <select class="btn btn-default btn-xs grupo-select" name="aceptarechazo" ng-model="data.aceptarechazo" style="width:100px">
+                                                            <option value="Acepta">Acepta</option>
+                                                            <option value="Rechaza">Rechaza</option>
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <select class="btn btn-default btn-xs grupo-select" name="tipificacion" ng-change="palancatv(data,$index)" ng-model="data.tipificacion" style="width:100px">
+
+                                                            <!-- <option ng-if="data.aceptarechazo == 'Acepta'" value="Forzar Cable modem">Forzar Cable modem</option> -->
+                                                            <option ng-if="data.aceptarechazo == 'Acepta'" value="Refresh">Refresh</option>
+                                                            <option ng-if="data.aceptarechazo == 'Acepta'" value="Activación">Activación</option>
+                                                            <option ng-if="data.aceptarechazo == 'Acepta'" value="Cambio Equipo">Cambio Equipo</option>
+
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="Equipo no esta consumido">Equipo no esta consumido</option>
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="No activo en Salesforce">No activo en Salesforce</option>
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="Equipo Ocupado-Asignado">Equipo Ocupado-Asignado</option>
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="Posible Fraude">Posible Fraude</option>
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="Inconsistencia Informacion">Inconsistencia Informacion</option>
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="Equipo no está en inventario">Equipo no está en inventario</option>
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="Finalizado-Cancelado">Finalizado-Cancelado</option>
+                                                            <option ng-if="data.aceptarechazo == 'Rechaza'" value="Reenvío Falla">Reenvío Falla</option>
+                                                        </select>
+                                                    </td>
+                                                    <td>{{data.taskType}}</td>
+                                                    <td>
+                                                        <div style="display: flex; justify-content: center; gap: 1px; height: 100%;">
+                                                            <button class="btn btn-default btn-xs" popover-placement="left" tooltip-placement="top" type="button" uib-popover="{{data.observacion}}" uib-tooltip="Observaciones">
+                                                                <i aria-hidden="true" class="fa fa-commenting"></i>
+                                                            </button>
+                                                            <button class="btn btn-default btn-xs" ng-click="guardarcontingencia(data)" ng-show="!data._id" tooltip-placement="top" type="button" uib-tooltip="Observaciones y guardar gestión">
+                                                                <i aria-hidden="true" class="fa fa-save"> </i>
+                                                            </button>
+                                                            <div ng-show="!data._id" style="display: inline-block;">
+                                                                <button class="btn btn-default btn-xs" data-backdrop="static" data-toggle="modal" ng-hide="data.alerta == 'FALSE'" tooltip-placement="top" type="button" uib-tooltip="El pedido ya pasó por contingencias anteriormente {{data.counter}} Veces, por favor validar!">
+                                                                    <i aria-hidden="true" class="fa fa-exclamation" ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+
+                                    <!-- Loading Circle -->
+                                    <div class="loading-circle" ng-show="contingenciasTV.length == 0 && loadingData">
+                                        <div class="loadingio-spinner-ripple">
+                                            <div class="ldio">
+                                                <div></div>
+                                                <div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="Kpis">
+
+                    <div class="panel panel-default" ng-show="dataPedido">
+                        <div class="panel-heading nav navbar-default table-responsive">
+                            <table class="table small table-striped table-hover table-condensed table-bordered">
+                                <thead class="table-header">
+                                    <tr>
+                                        <th>Tarea</th>
+                                        <th>Pedido</th>
+                                        <th>Acción</th>
+                                        <th>Ciudad</th>
+                                        <th>Mac Entra</th>
+                                        <th>Mac Sale</th>
+                                        <!-- <th>Paquetes</th> -->
+                                        <th>Proceso</th>
+                                        <th>Producto</th>
+                                        <th>Contrato</th>
+                                        <!-- <th>Perfil</th> -->
+                                        <th>Hora ingreso</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="data in databsucarPedido">
+                                        <td>
+                                            <button class="btn btn-default btn-xs" id=p{{$index}}
+                                                ng-click="CopyPortaPapeles(data.tarea)" title="Copiar tarea" tooltip
+                                                type="button">{{data.tarea}}
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-default btn-xs" id=p{{$index}}
+                                                ng-click="CopyPortaPapeles(data.pedido)" title="Copiar pedido" tooltip
+                                                type="button">{{data.pedido}}
+                                            </button>
+                                        </td>
+                                        <td>{{data.accion}}</td>
+                                        <td>{{data.ciudad}}</td>
+                                        <td>{{data.macEntra}}</td>
+                                        <td>{{data.macSale}}</td>
+                                        <!-- <td>{{data.paquetes}}</td> -->
+                                        <td>{{data.proceso}}</td>
+                                        <td>{{data.producto}}</td>
+                                        <td>{{data.contrato}}</td>
+                                        <!-- <td>{{data.perfil}}</td> -->
+                                        <td>{{data.horagestion}}</td>
+                                    </tr>
+                                </tbody>
+                                <tr>
+                                    <th colspan="11">
+                                        <br>
+                                    </th>
+                                </tr>
+                                <thead class="table-header">
+                                    <tr>
+                                        <th>Login despacho</th>
+                                        <th>Login Contingencia</th>
+                                        <th>Hora contingencia</th>
+                                        <!-- <th>Tipo equipo</th> -->
+                                        <th>Tecnología</th>
+                                        <th>Remitente</th>
+                                        <th>Tipificación Contingencia</th>
+                                        <th>Estado</th>
+                                        <th>Observaciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="data in databsucarPedido">
+
+                                        <td>{{data.logindepacho}}</td>
+                                        <td>{{data.logincontingencia}}</td>
+                                        <td>{{data.horacontingencia}}</td>
+                                        <!-- <td>{{data.tipoEquipo}}</td> -->
+                                        <td>{{data.tecnologia}}</td>
+                                        <td>{{data.remite}}</td>
+                                        <td>{{data.tipificacion}}</td>
+                                        <td>{{data.acepta}}</td>
+                                        <td>
+                                            <button class="btn btn-default btn-xs" popover-placement="left"
+                                                tooltip-placement="top" type="button" uib-popover="{{data.observacion}}"
+                                                uib-tooltip="Observación ingreso">
+                                                <i aria-hidden="true" class="fa fa-commenting"></i>
+                                            </button>
+                                            <!-- <button type="button" class="btn btn-default btn-xs" data-placement="left"
+                                            title="Observación ingreso"
+                                            ng-click="muestraModalObservacion(data.observacion)">
+                                            <i class="fa fa-commenting" aria-hidden="true"></i>
+                                        </button> -->
+                                            <button class="btn btn-default btn-xs" popover-placement="left"
+                                                tooltip-placement="top" type="button"
+                                                uib-popover="{{data.observContingencia}}"
+                                                uib-tooltip="Observación gestión">
+                                                <i aria-hidden="true" class="fa fa-commenting"></i>
+                                            </button>
+                                            <!--  <button type="button" class="btn btn-default btn-xs" data-placement="left"
+                                            title="Observacion gestión"
+                                            ng-click="muestraModalObservacion(data.observContingencia)">
+                                            <i class="fa fa-commenting" aria-hidden="true"></i>
+                                        </button> -->
+                                            <button class="btn btn-default btn-xs" popover-placement="left"
+                                                tooltip-placement="top" type="button"
+                                                uib-popover="{{data.observContingenciaPortafolio}}"
+                                                uib-tooltip="Observación gestión Corregir Portafolio">
+                                                <i aria-hidden="true" class="fa fa-commenting"></i>
+                                            </button>
+                                            <!-- <button type="button" class="btn btn-default btn-xs" data-placement="left"
+                                            title="Observacion gestión Corregir Porta"
+                                            ng-click="muestraModalObservacion(data.observContingenciaPortafolio)">
+                                            <i class="fa fa-commenting" aria-hidden="true"></i>
+                                        </button> -->
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- CONTADOR POR ESTADO PENDIENTE-ACEPTA-RECHAZA PARA TV-INTERNET -->
+                    <div class="col-md-3">
+                        <div class="panel panel-default">
+                            <div class="panel-heading nav navbar-default">
+                                <b> Gestión mes</b>
+                                <ul class="nav navbar-nav navbar-right">
+                                    <span class="badge ">{{estados[0].totalestados}}</span>&nbsp;&nbsp;
+                                </ul>
+                                <b>
+                                    <h5 class="subtitulo">Tv-Internet</h5>
+                                </b>
+                            </div>
+                            <div class="panel-heading nav navbar-default">
+                                <ul class="list-group small">
+                                    <span>
+                                        <a class="list-group-item animated slideInRight" href=""
+                                            ng-repeat="data in estados">{{data.estado}}:
+                                            <span class="badge ">{{data.total}}</span>
+                                        </a>
+                                    </span>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading nav navbar-default">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <b>Tipo tarea</b>
+                                    </div>
+                                    <div class="col-sm-6" style="padding: 0">
+                                        <select class="btn btn-default btn-xs grupo-select"
+                                            ng-change="consultaTipoTarea(tipoTarea)" ng-model="tipoTarea">
+                                            <option value="Todos">Todos</option>
+                                            <option value="Pendientes">Pendientes</option>
+                                            <option value="Aceptados">Aceptados</option>
+                                            <option value="Rechazados">Rechazados</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="panel-heading nav navbar-default">
+                                <ul class="list-group small">
+                                    <span>
+                                        <a class="list-group-item animated slideInRight" href=""
+                                            ng-repeat="data in taskType">{{data.resultado}}:
+                                            <span class="badge ">{{data.cantidad}}</span>
+                                        </a>
+                                    </span>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CUERPO DE PEDIDOS QUE PASARON POR LA PAGINA DE SEGUIMIENTO -->
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="panel panel-default">
+                                <div class="panel-heading nav navbar-default">
+                                    <ul class="nav navbar-nav navbar-left">
+                                        <b><i aria-hidden="true" class="fa fa-list-alt"></i> Ingresos</b>
+                                    </ul>
+                                    <ul class="nav navbar-nav navbar-right" ng-hide="formulario">
+                                        <li>
+                                            <input class="btn btn-default btn-xs" id="pedido" name="pedido"
+                                                ng-model="buscarPedido" placeholder="Buscar tarea/pedido" type="text">
+                                        </li>
+                                        <li>
+                                            <b>
+                                                <button class="btn btn-default btn-xs" data-placement="left"
+                                                    data-toggle="tooltip"
+                                                    ng-click="buscarPedidoContingencia(buscarPedido)"
+                                                    ng-disabled="loading" title="Buscar" type="button">
+                                                    <i aria-hidden="true" class="fa fa-search"></i>
+                                                </button>
+                                            </b>&nbsp;
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="panel-heading nav navbar-default">
+                                    <ul class="nav navbar-nav navbar-right">
+                                        <li>
+                                            <div data-ng-if="loading">
+                                                <img data-placement="top" src="img/loader.gif"
+                                                    title="Esperando respuesta" tooltip />
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <input autocomplete="off"
+                                                class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                                date-format="yyyy-MM-dd" date-only datetime-picker=""
+                                                id="fechaupdateInical" name="fechaupdateInical"
+                                                ng-model="fecha.fechaupdateInical" placeholder="Fecha Inicial"
+                                                type="text">
+                                            <i class="fa fa-calendar fa-fw"></i>
+                                        </li>
+                                        <li>
+                                            <input autocomplete="off"
+                                                class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                                date-format="yyyy-MM-dd" date-only datetime-picker=""
+                                                id="fechaupdateFinal" name="fechaupdateFinal"
+                                                ng-model="fecha.fechaupdateFinal" placeholder="Fecha Final" type="text">
+                                            <i class="fa fa-calendar fa-fw"></i>
+                                        </li>
+
+                                        <li>
+                                            <b>
+                                                <button class="btn btn-default btn-xs" ng-click="resumenContingencias()"
+                                                    ng-disabled="loading" tooltip-placement="top" type="button"
+                                                    uib-tooltip="Actualizar">
+                                                    <i aria-hidden="true" class="fa fa-refresh"></i>
+                                                </button>
+                                            </b>&nbsp;
+                                        </li>
+                                        <li>
+                                            <button class="btn btn-success btn-xs"
+                                                ng-click="descargarContingencias(fecha)" ng-disabled="loading"
+                                                tooltip-placement="top" type="button" uib-tooltip="Exportar Registros">
+                                                <i aria-hidden="true" class="fa fa-cloud-download"> </i>
+                                            </button>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                <div class="panel panel-default panel-body">
+                                    <h6 class="subtitulo text-center">
+                                        <strong>Datos de TV, Internet-ToIp <span
+                                                class="badge ng-binding">{{counter}}</span></strong>
+                                    </h6>
+                                    <div class="table-responsive">
+                                        <table class="table small table-fixed table-bordered table-condensed">
+                                            <thead class="table-header">
+                                                <tr>
+                                                    <th>Tarea</th>
+                                                    <th>Pedido</th>
+                                                    <th>Login ingreso</th>
+                                                    <th>Fecha ingreso</th>
+                                                    <th>Login gestión</th>
+                                                    <th>Fecha gestión</th>
+                                                    <th>Estado</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="data in dataresumenContingencias">
+                                                    <td>
+                                                        <button class="btn btn-default btn-xs" id=p{{$index}}
+                                                            ng-click="CopyPortaPapeles(data.tarea)" title="Copiar tarea"
+                                                            tooltip type="button">{{data.tarea}}
+                                                        </button>
+                                                    </td>
+                                                    <td>
+                                                        {{data.pedido}}
+                                                    </td>
+                                                    <td>{{data.logindepacho}}</td>
+                                                    <td>{{data.horagestion}}</td>
+                                                    <td>{{data.logincontingencia}}</td>
+                                                    <td>{{data.horacontingencia}}</td>
+                                                    <td>{{data.estado}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="text-center">
+                                        <ul boundary-links="true" class="pagination-sm" first-text="Primero"
+                                            items-per-page="pageSize" last-text="Último" max-size="5"
+                                            next-text="&#8674;" ng-change="pageChanged()" ng-model="currentPage"
+                                            previous-text="&#8672;" rotate="true" total-items="totalItems"
+                                            uib-pagination>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- CONTADOR DE TV-iNTERNET -->
+                                <div class="panel-footer clearfix">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <h6 class="subtitulo2 text-center"><b>Contador para TV</b></h6>
+                                            <ul class="nav navbar-nav navbar-left">
+                                                <li>
+                                                    <span class="label label-success"> Aceptados:
+                                                        {{Totaltotal_pedidos_aceptadosTV}}</span>&nbsp;&nbsp;&nbsp;
+                                                </li>
+                                                <li>
+                                                    <span class="label label-warning"> Pendientes:
+                                                        {{Totaltotal_pedidos_pendientesTV}}</span>&nbsp;&nbsp;&nbsp;
+                                                </li>
+                                                <li>
+                                                    <span class="label label-danger"> Rechazados:
+                                                        {{Totaltotal_pedidos_rechazadosTV}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6 class="subtitulo2 text-center"><b>Contador para
+                                                    Internet-ToIp</b></h6>
+                                            <ul class="nav navbar-nav navbar-left">
+                                                <li>
+                                                    <span class="label label-success"> Aceptados:
+                                                        {{Totaltotal_pedidos_aceptadosInTo}}</span>&nbsp;&nbsp;&nbsp;
+                                                </li>
+                                                <li>
+                                                    <span class="label label-warning"> Pendientes:
+                                                        {{Totaltotal_pedidos_pendientesInTo}}</span>&nbsp;&nbsp;&nbsp;
+                                                </li>
+                                                <li>
+                                                    <span class="label label-danger"> Rechazados:
+                                                        {{Totaltotal_pedidos_rechazadosInTo}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-4 text-center">
+                                            <h6 class="subtitulo"><b>Contador para General</b></h6>
+                                            <ul class="nav navbar-nav navbar-left">
+                                                <li>
+                                                    <span class="label label-success"> Aceptados:
+                                                        {{Totaltotal_pedidos_aceptadosInTo +
+                                                        Totaltotal_pedidos_aceptadosTV}}</span>&nbsp;&nbsp;&nbsp;
+                                                </li>
+                                                <li>
+                                                    <span class="label label-warning"> Pendientes:
+                                                        {{Totaltotal_pedidos_pendientesInTo +
+                                                        Totaltotal_pedidos_pendientesTV}}</span>&nbsp;&nbsp;&nbsp;
+                                                </li>
+                                                <li>
+                                                    <span class="label label-danger"> Rechazados:
+                                                        {{Totaltotal_pedidos_rechazadosInTo +
+                                                        Totaltotal_pedidos_rechazadosTV}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--<div class="panel panel-default panel-body">
+                                    <h6 class="subtitulo text-center"><strong>Datos de Corregir
+                                        portafolio</strong></h6>
+                                    <table class="table table-fixed table-bordered table-condensed small">
+                                        <thead class="table-header">
+                                        <tr>
+                                            <th>Pedido</th>
+                                            <th>Login ingreso</th>
+                                            <th>Fecha ingreso</th>
+                                            <th>Login gestión</th>
+                                            <th>Fecha gestión</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="data in dataresumenContingenciasCP">
+                                            <td class="filterable-cell tama">
+                                                <button type="button" class="btn btn-default btn-xs"
+                                                        ng-click="CopyPortaPapeles(data.pedido)" tooltip
+                                                        title="Copiar pedido" id=p{{$index}}>{{data.pedido}}
+                                                </button>
+                                            </td>
+                                            <td class="filterable-cell">{{data.logindepacho}}</td>
+                                            <td class="filterable-cell">{{data.horagestion}}</td>
+                                            <td class="filterable-cell">{{data.loginContingenciaPortafolio}}
+                                            </td>
+                                            <td class="filterable-cell">{{data.horaContingenciaPortafolio}}
+                                            </td>
+                                            <td class="filterable-cell">{{data.estado}}</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>-->
+                                <!-- CORREGIR PORTAFOLIO -->
+                                <!--<div class="panel-footer clearfix">
+                                    <div class="col-md-4 text-center">
+                                        <h6 class="subtitulo"><b>Contador para Corregir Portafolio</b></h6>
+                                        <ul class="nav navbar-nav navbar-left">
+                                            <li>
+                                                <span class="label label-success"> Aceptados:
+                                                    {{Totaltotal_pedidos_aceptadosCP}}</span>&nbsp;&nbsp;&nbsp;
+                                            </li>
+                                            <li>
+                                                <span class="label label-warning"> Pendientes:
+                                                    {{Totaltotal_pedidos_pendientesCP}}</span>&nbsp;&nbsp;&nbsp;
+                                            </li>
+                                            <li>
+                                                <span class="label label-danger"> Rechazados:
+                                                    {{Totaltotal_pedidos_rechazadosCP}}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>-->
+                            </div>
+
+
+                            <!-- INICIO RECURSOS QUE ESTAN GESTIONANDO CONTIGENCIAS -->
+                            <div class="panel panel-default"
+                                ng-show="(galletainfo.perfil == 1 || galletainfo.perfil == 11 )">
+                                <div class="panel-footer clearfix">
+                                    <ul class="nav navbar-nav navbar-left">
+                                        <b><i aria-hidden="true" class="fa fa-users"></i> Recursos Gestionando
+                                            Contingencias:</b>
+                                    </ul>
+                                    <br>
+                                    <ul class="nav navbar-nav navbar-left">
+                                        <li>
+                                            <span class="label label-primary"> Televisión:
+                                                {{Total_Personas_GestionandoTV}}</span>&nbsp;&nbsp;&nbsp;
+                                        </li>
+                                        <li>
+                                            <span class="label label-primary"> Internet:
+                                                {{Total_Personas_GestionandoInternet}}</span>&nbsp;&nbsp;&nbsp;
+                                        </li>
+                                        <li>
+                                            <span class="label label-primary"> Corrección Portafolio:
+                                                {{Total_Personas_GestionandoCP}}</span>&nbsp;&nbsp;&nbsp;
+                                        </li>
+                                        <li>
+                                            <button class="label btn btn-danger btn-xs"
+                                                ng-click="callModalCierreMasivoConti({})"
+                                                ng-show="galletainfo.perfil == 11" type="button">Cierre Masivo
+                                            </button>
+
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <table class="table table-striped">
+                                    <tr>
+                                        <th>
+                                            <div class="panel panel-default panel-body">
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="2">
+                                                                <h5>
+                                                                    <p class="text-center"><b>Contingencias de
+                                                                            Televisión</b></p>
+                                                                </h5>
+                                                            </th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Login Analista</th>
+                                                            <th>Cantidad Marcadas</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="(key, data) in cantidadAnalistasTV">
+                                                            <td class="filterable-cell"><i aria-hidden="true"
+                                                                    class="fa fa-user"></i> {{key}}
+                                                            </td>
+                                                            <td class="filterable-cell">{{data}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div class="panel panel-default panel-body">
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="2">
+                                                                <h5>
+                                                                    <p class="text-center"><b>Contingencias de
+                                                                            Internet
+                                                                            + ToIP</b></p>
+                                                                </h5>
+                                                            </th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Login Analista</th>
+                                                            <th>Cantidad Marcadas</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="(key, data) in cantidadAnalistasInt">
+                                                            <td class="filterable-cell"><i aria-hidden="true"
+                                                                    class="fa fa-user"></i> {{key}}
+                                                            </td>
+                                                            <td class="filterable-cell">{{data}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </table>
+                            </div>
+                            <!-- FIN RECURSOS QUE ESTAN GESTIONANDO CONTIGENCIAS -->
+
+
+                        </div>
+                    </div>
+                    <!-- CONTADOR POR DIARIO GENERAL -->
+
+                    <!-- CONTADOR POR DIARIO GENERAL PARA TV-INTERNET -->
+                    <div class="col-md-3">
+                        <div class="panel panel-default">
+                            <div class="panel-heading nav navbar-default">
+                                <b> Gestión x día</b>
+                                <b>
+                                    <h5 class="subtitulo">Tv-Internet</h5>
+                                </b>
+                            </div>
+                            <div class="panel-heading nav navbar-default">
+                                <ul class="list-group small">
+                                    <span>
+                                        <a class="list-group-item animated slideInRight" href=""
+                                            ng-repeat="data in dia">{{data.fecha}}
+                                            <span class="badge ">{{data.total}}</span>
+                                        </a>
+                                    </span>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade " id="editarModal" role="dialog">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button class="close" data-dismiss="modal" type="button">&times;</button>
+                    <h4 class="modal-title">Observaciones contingencia para pedido {{gestioncontin.pedido}}</h4>
+                </div>
+                <div class="modal-body">
+                    <textarea cols="78" id="observaciones" name="observaciones"
+                        ng-model="gestioncontin.observacionescontingencia" placeholder="observaciones contingencia"
+                        rows="6"></textarea>
+                    <div class="generar-cr">
+                        Generar CR
+                        <label class="switch">
+                            <input ng-model="gestioncontin.generarcr" type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                        <p>* Recuerde marcar generar cr si es necesario para actualizar los equipos.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" data-dismiss="modal" data-dismiss="modal"
+                        ng-click="guardarpedido(gestioncontin)" type="button">Guardar
+                    </button>
+                    <button class="btn btn-default" data-dismiss="modal" ng-disabled="contact_form.$invalid"
+                        type="button">Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CORREGIR PORTAFOLIO -->
+    <div class="modal fade " id="editarModalPortafolio" role="dialog">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button class="close" data-dismiss="modal" type="button">&times;</button>
+                    <h4 class="modal-title">Observaciones contingencia para pedido
+                        {{gestioncontinPortafilio.pedido}}</h4>
+                </div>
+                <div class="modal-body">
+                    <textarea cols="78" id="observaciones" name="observaciones"
+                        ng-model="gestioncontinPortafilio.observContingenciaPortafolio"
+                        placeholder="observaciones contingencia" rows="6"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" data-dismiss="modal" data-dismiss="modal"
+                        ng-click="guardarpedidoPortafolio(gestioncontinPortafilio)" type="button">Guardar
+                    </button>
+                    <button class="btn btn-default" data-dismiss="modal" ng-disabled="contact_form.$invalid"
+                        type="button">Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL -->
+
+    <div class="modal fullscreen-modal fade" id="modalbb8" role="dialog">
+        <div class="modal-dialog modal-lg" style="width: 80%">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button class="close" data-dismiss="modal" type="button">&times;</button>
+                    <h4 class="modal-title">Datos portafolio</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="panel">
+                            <div class="col-md-3">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <b>Datos de click <i aria-hidden="true" class="fa fa-database"></i></b>
+                                    </div>
+                                    <div class="panel-body" style="text-align: center">
+                                        <span class="recore"><b></b>{{UNEPedido}}</span><br>
+                                        <span class="recore"><b>Gis: </b>{{ID_GIS}}</span><br>
+                                        <span class="recore"><b></b>{{Estado}}</span><br>
+                                        <span class="recore"><b></b>{{CRM}}</span><br>
+                                        <span class="recore"><b></b>{{Categoria}}</span><br>
+                                        <span class="recore"><b></b>{{Sistema}}</span><br>
+                                        <span class="recore"><b></b>{{UNEMunicipio}}</span><br>
+                                        <span class="recore"><b></b>{{UNENombreCliente}}</span><br>
+                                        <span class="recore"><b>CC: </b>{{UNEIdCliente}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3" ng-if="bb8Internet" style="text-align: center">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <b>Internet <i aria-hidden="true" class="fa fa-internet-explorer"></i></b>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div>
+                                            <span class="recore"><b>ID Servicio:
+                                                </b>{{IDServicioInternet}}</span><br>
+                                            <span class="recore"><b>Velocidad:
+                                                </b>{{Velocidad}}</span><br>
+                                            <span class="recore"><b>NAT:
+                                                </b>{{NAT}}</span><br>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3" ng-if="bb8Telefonia" style="text-align: center">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <b>Telefonía <i aria-hidden="true" class="fa fa-phone"></i></b>
+                                    </div>
+                                    <div class="panel-body">
+
+                                        <div>
+                                            <span class="recore"><b>ID Servicio:
+                                                </b>{{IDServicioTele}}</span><br>
+                                            <span class="recore"><b>Linea:
+                                                </b>{{Linea}}</span><br>
+                                            <span class="recore"><b>Plataforma:
+                                                </b>{{Plataforma}}</span><br>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3" ng-if="bb8Television" style="text-align: center">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <b>Television <i aria-hidden="true" class="fa fa-television"></i></b>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div>
+                                            <span class="recore"><b>ID Servicio:
+                                                </b>{{IDServicioTV}}</span><br>
+                                            <span class="recore"><b>Product ID:
+                                                </b>{{productIdTV}}</span><br>
+                                            <span class="recore"><b>Paquetes:
+                                                </b>{{paquete}}</span><br>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-default" data-dismiss="modal" type="button">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalObservaciones" role="dialog"
+        tabindex="-1">
+        <div class="modal-dialog" role="document" style="left: 20%;top: 30%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Observaciones</h5>
+                    <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    {{observacionContingencia}}
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal" type="button">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div ng-include="rutaCierreMasivoContin"></div>
+</div>
+<br><br><br>

@@ -1,0 +1,705 @@
+<style>
+  
+  .highlight {
+    background-color: #12a8f3ad; /* o cualquier estilo que desees */
+  }
+  
+  .highlighteq {
+    background-color: #f3ac12ad; /* o cualquier estilo que desees */
+  }
+  
+</style>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="panel panel-default">
+        <div class="panel-heading nav navbar-default">
+          <ul class="nav nav-tabs">
+            <li ng-if="perfil != '23'" ng-class="{'active': perfil != '23'}">
+              <a data-toggle="tab" href="/#soporte_gpon">Soporte GPON</a>
+            </li>
+            
+            <li ng-if="perfil == '23' || perfil == '2' || perfil == '5' || perfil == '1' || perfil == '11'" 
+                ng-class="{'active': perfil == '23'}">
+              <a data-toggle="tab" href="/#soporte_etb">Soporte ETB</a>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-content">
+          <div class="tab-pane fade" id="soporte_gpon" ng-if="perfil != '23'" ng-class="{'in active': perfil != '23'}">
+            <ul class="nav navbar-nav pull-left heading-nav">
+              <li>
+                &nbsp;
+                &nbsp;
+                <b>Soporte GPON</b> <span
+                class="badge badge-default">{{Items}}</span>
+              </li>
+              <li>
+                &nbsp;
+                &nbsp;
+                <button type="button" class="btn btn-default btn-xs"
+                ng-click="recargaGpon()"
+                tooltip-placement="top" uib-tooltip="Actualizar"
+                ng-disabled="loading">
+                <i class="fa fa-refresh" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li>
+              &nbsp;
+              &nbsp;
+              <button type="button" class="btn btn-info btn-xs" data-backdrop="static"
+              ng-click="contadorGpon()"
+              popover-placement="bottom" popover-title="Detalle Gpon"
+              uib-popover-html="contadorGpon">Detalle Gpon
+            </button>
+          </li>
+          &nbsp;
+        </ul>
+        <div class="table">
+          <br><br>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover table-condensed small">
+              <thead class="table-header">
+                <tr>
+                  <th class="text-center"><span>Mar.</span></th>
+                  <th class="text-center"><span>Login</span></th>
+                  <th class="text-center"><span>Tarea</span></th>
+                  <th class="text-center"><span>Arpón</span></th>
+                  <th class="text-center"><span>Nap</span></th>
+                  <th class="text-center"><span>Hilo</span></th>
+                  <th class="text-center"><span>Tipo Soporte</span></th>
+                  <th class="text-center"><span>Serial EQs</span></th>
+                  <th class="text-center"><span>Mac EQs</span></th>
+                  <th class="text-center"><span>Número Contacto</span></th>
+                  <th class="text-center"><span>Nombre Contacto</span></th>
+                  <th class="text-center"><span>Ver +</span></i></th>
+                  <th class="text-center"><span>Tipificación 1</span></th>
+                  <th class="text-center"><span>Tipificación 2</span></th>
+                  <th class="text-center"><span>Fecha Solicitud</span></th>
+                  <th class="text-center"><span>Acción</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="data in dataGpon"
+                ng-class="{ 'danger': data.counter > 3, 'warning': data.proveedor == 'ETB', 'highlight': isHighlighted(data.engineer_id), 'highlighteq': isHighlightedEQ(data.serial) }">
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">
+                  <div ng-show="data.id_soporte">
+                    <input type="checkbox" ng-model="data.bloqueo"
+                    ng-change="marcarEngestionGpon(data,1)"
+                    name="bloqueo" id="bloqueo" ng-show="data.bloqueo != 1">
+                  </div>
+                  <div ng-show="!data.id_soporte">
+                    <input type="checkbox" ng-model="data.bloqueo" name="bloqueo"
+                    id="bloqueo"
+                    ng-change="marcarEngestionGpon(data,1)">
+                  </div>
+                </td>
+                <td ng-show="data.login == galletainfo.login" ng-class="{'success': data.request_id_firebase == 'ETB', }">
+                  <span ng-class="{'label label-primary label-xsmall': data.status_soporte == 2, 'label label-primary label-xsmall':
+                  data.login == galletainfo.login}">{{data.login}}</span>
+                </td>
+                
+                <td ng-show="data.login != galletainfo.login && data.status_soporte == 2" ng-class="{'success': data.request_id_firebase == 'ETB', }">
+                  <span ng-class="{'label label-primary label-xsmall': data.status_soporte == 2, 'label label-primary label-xsmall':
+                  data.login != galletainfo.login}">{{data.login}}</span>
+                </td>
+                
+                <td ng-show="data.login != galletainfo.login && data.status_soporte == 0" ng-class="{'success': data.request_id_firebase == 'ETB', }">
+                  <span ng-class="{'label label-primary label-xsmall': data.status_soporte == 0}"></span>
+                </td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.tarea}}</td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.arpon}}</td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.nap}}</td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.hilo}}</td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.tipo_soporte_gpon}}</td>
+                <td ng-bind-html="formatText(data.serial)" ng-class="{'success': data.request_id_firebase == 'ETB', }"></td>
+                <td ng-bind-html="formatText(data.mac)" ng-class="{'success': data.request_id_firebase == 'ETB', }"></td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.numero_contacto}}</td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.nombre_contacto}}</td>
+                <td ng-class="{'success': data.request_id_firebase == 'ETB', }">
+                  <button 
+                  type="button"
+                  class="btn btn-default btn-xs"
+                  data-toggle="modal" 
+                  data-target="#ver_mas"
+                  ng-click="ver_masss(data)" 
+                  tooltip-placement="top"
+                  uib-tooltip="Ver mas">
+                  <i class="fa fa-plus" aria-hidden="true"></i>
+                </button>
+              </td>
+              <td class="text-center" ng-class="{'success': data.request_id_firebase == 'ETB', }">
+                <select ng-model="data.tipificaciones"
+                      class="btn btn-default btn-xs grupo-select" multiple
+                      ui-select2="groupSetup" name="tipificaciones"
+                      id="tipificaciones{{data.id_soporte}}"
+                      ng-change="validarTipificacionGpon(data)">
+                      
+                  <option value="Devolver a ETB">Devolver a ETB</option>
+                  <option value="Actualizar Infra">Actualizar Infra</option>
+                  <option value="Estabilizar Pon">Estabilizar Pon</option>
+                  <option value="Configurar VLAN">Configurar VLAN</option>
+                  <option value="Aprovisionar">Aprovisionar</option>
+                  <option value="Cam_Eq">Cam_Eq</option>
+                  <option value="Contingencia">Contingencia</option>
+                  <option value="Red ocupada">Red ocupada</option>
+                  <option value="Puertos Lan">Puertos Lan</option>
+                  <option value="Cierre CBAPON">Cierre CBAPON</option>
+                  <option value="Configuración WIFI">Configuración WIFI</option>
+                  <option value="información Portafolio">información Portafolio</option>
+                  <!-- <option value="Validación general">Validación general</option> -->
+                  <option value="Cod_Comp">Cod_Comp</option>
+                  <option value="Reenvió Registros">Reenvió Registros</option>
+                  <option value="IP navegación">IP navegación</option>
+                  <option value="No navega la velocidad contratada">No navega la velocidad contratada</option>
+                  <option value="Pendiente por cobertura">Pendiente por cobertura</option>
+                  <option value="Crear CR">Crear CR</option>
+                  <option value="Solicitud innecesaria">Solicitud innecesaria</option>
+                  <option value="Validación de parámetros">Validación de parámetros</option>
+                  <option value="Slot trocado">Slot trocado</option>
+                  <option value="Puerto trocado">Puerto trocado</option>
+              </select>
+            </td>
+            
+            <td ng-class="{'success': data.request_id_firebase == 'ETB', }">
+              <select ng-model="data.tipificacion"
+              class="btn btn-default btn-xs grupo-select"
+              name="tipificacion" id="tipificacion{{data.id_soporte}}"
+              style="width:100px">
+              <option value="">Seleccionar</option>
+              <option value="Devolver a ETB">Devolver a ETB</option>
+              <option value="Finalizado">Finalizado</option>
+              <option value="Incompleto">Incompleto</option>
+              <option value="Devuelto al técnico">Devuelto al técnico</option>
+            </select>
+          </td>
+          <td ng-class="{'success': data.request_id_firebase == 'ETB', }">{{data.fecha_solicitud_firebase}}</td>
+          <td ng-class="{'success': data.request_id_firebase == 'ETB', }">
+            <button type="button" class="btn btn-default btn-xs"
+            tooltip-placement="top"
+            uib-tooltip="Gestionar soporte gpon"
+            ng-click="gestionarSoporteGpon(data,1)">
+            <i class="fa fa-edit" aria-hidden="true"></i>
+          </button>
+          <div style="display: inline-block;"
+          ng-show="data.alerta === 'TRUE'">
+          <button type="button" class="btn btn-default btn-xs"
+          data-toggle="modal" data-backdrop="static"
+          ng-hide="data.alerta == 'FALSE'" tooltip-placement="top"
+          uib-tooltip="La tarea ya pasó por Soporte gpon anteriormente {{data.counter}} Veces, por favor validar!">
+          <i class="fa fa-exclamation"
+          ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"
+          aria-hidden="true"> </i>
+        </button>
+      </div>
+    </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="tab-pane fade" id="soporte_etb" 
+     ng-if="perfil == '23' || perfil == '2' || perfil == '5' || perfil == '1' || perfil == '11'" 
+     ng-class="{'in active': perfil == '23'}">
+  <ul class="nav navbar-nav pull-left heading-nav">
+    <li>
+      &nbsp;
+      &nbsp;
+      <b>Soporte ETB</b> <span
+      class="badge badge-default">{{Items1}}</span>
+    </li>
+    <li>
+      &nbsp;
+      &nbsp;
+      <button type="button" class="btn btn-default btn-xs"
+      ng-click="recargaEtb()"
+      tooltip-placement="top" uib-tooltip="Actualizar ETB"
+      ng-disabled="loading">
+      <i class="fa fa-refresh" aria-hidden="true"></i>
+    </button>
+  </li>
+  &nbsp;
+</ul>
+<div class="table">
+  <br><br>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover table-condensed small">
+      <thead class="table-header">
+        <tr>
+          <th class="text-center"><span>Mar.</span></th>
+          <th class="text-center"><span>Login</span></th>
+          <th class="text-center"><span>Tarea</span></th>
+          <th class="text-center"><span>Arpón</span></th>
+          <th class="text-center"><span>Nap</span></th>
+          <th class="text-center"><span>Hilo</span></th>
+          <th class="text-center"><span>Tipo Soporte</span></th>
+          <th class="text-center"><span>Serial EQs</span></th>
+          <th class="text-center"><span>Mac EQs</span></th>
+          <th class="text-center"><span>Número Contacto</span></th>
+          <th class="text-center"><span>Nombre Contacto</span></th>
+          <th class="text-center"><span>Ver +</span></i></th>
+          <th class="text-center"><span>Tipificación 1</span></th>
+          <th class="text-center"><span>Fecha Solicitud</span></th>
+          <th class="text-center"><span>Fecha Reporte ETB</span></th>
+          <th class="text-center"><span>Acción</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="data in dataEtb" ng-class="{ 'danger': data.counter > 3, 'highlighteq': isHighlightedEQ(data.serial)  }">
+          
+          <td>
+            <div ng-show="data.id_soporte">
+              <input type="checkbox" ng-model="data.bloqueo"
+              ng-change="marcarEngestionGpon(data,2)"
+              name="bloqueo" id="bloqueo" ng-show="data.bloqueo != 1">
+            </div>
+            <div ng-show="!data.id_soporte">
+              <input type="checkbox" ng-model="data.bloqueo" name="bloqueo"
+              id="bloqueo"
+              ng-change="marcarEngestionGpon(data,2)">
+            </div>
+          </td>
+          <td ng-show="data.login == galletainfo.login">
+            <span ng-class="{'label label-primary label-xsmall': data.status_soporte == 2, 'label label-primary label-xsmall':
+            data.login == galletainfo.login}">{{data.login}}</span>
+          </td>
+          
+          <td ng-show="data.login != galletainfo.login && data.status_soporte == 2">
+            <span ng-class="{'label label-primary label-xsmall': data.status_soporte == 2, 'label label-primary label-xsmall':
+            data.login != galletainfo.login}">{{data.login}}</span>
+          </td>
+          
+          <td ng-show="data.login != galletainfo.login && data.status_soporte == 0">
+            <span ng-class="{'label label-primary label-xsmall': data.status_soporte == 0}"></span>
+          </td>
+          <td>{{data.tarea}}</td>
+          <td>{{data.arpon}}</td>
+          <td>{{data.nap}}</td>
+          <td>{{data.hilo}}</td>
+          <td>{{data.tipo_soporte_gpon}}</td>
+          <td ng-bind-html="formatText(data.serial)"></td>
+          <td ng-bind-html="formatText(data.mac)"></td>
+          <td>{{data.numero_contacto}}</td>
+          <td>{{data.nombre_contacto}}</td>
+          <td>
+            <button  
+            type="button"
+            class="btn btn-default btn-xs"
+            data-toggle="modal" 
+            data-target="#ver_mas"
+            ng-click="ver_masss(data)" 
+            tooltip-placement="top"
+            uib-tooltip="Ver mas">
+            <i class="fa fa-plus" aria-hidden="true"></i>
+          </button>
+        </td>
+        <td class="text-center">
+          <select ng-model="data.respuesta_tipificaciones"
+          class="btn btn-default btn-xs grupo-select"
+          name="respuesta_tipificaciones" id="tipificaciones{{data.id_soporte}}">
+          <option value="">Seleccionar</option>
+          <option value="Escalar a TIGO">Escalar a TIGO</option>
+          <option value="Escalar a ETB">Escalar a ETB</option>
+          <option value="Escalar terreno">Escalar terreno</option>
+          <option value="Finalizado">Finalizado</option>
+          
+        </select>
+      </td>
+      
+      <td>
+        {{data.fecha_solicitud_firebase}}
+      </td>
+      <td>
+        {{data.fecha_reporte_etb}}
+        <button type="button" class="btn btn-default btn-xs"
+        data-toggle="modal" data-backdrop="static"
+        ng-show="data.respuesta_tipificaciones == 'Escalar a ETB'" tooltip-placement="top"
+        uib-tooltip="{{data.tiempo_transcurrido}}">
+        <i class="fa fa-clock-o"
+        aria-hidden="true"></i>
+      </button>
+    </td>
+    <td>
+      <button type="button" class="btn btn-default btn-xs"
+      tooltip-placement="top"
+      uib-tooltip="Gestionar soporte gpon"
+      ng-click="gestionarSoporteGpon(data,2)">
+      <i class="fa fa-edit" aria-hidden="true"></i>
+    </button>
+    <div style="display: inline-block;"
+    ng-show="data.alerta === 'TRUE'">
+    <button type="button" class="btn btn-default btn-xs"
+    data-toggle="modal" data-backdrop="static"
+    ng-hide="data.alerta == 'FALSE'" tooltip-placement="top"
+    uib-tooltip="La tarea ya pasó por Soporte gpon anteriormente {{data.counter}} Veces, por favor validar!">
+    <i class="fa fa-exclamation"
+    ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"
+    aria-hidden="true"> </i>
+  </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div ng-include="rutaCierreMasivoContin"></div>
+
+<div id="modalPedidoGpon" class="modal fullscreen-modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" style="width: 90%">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">
+          &times;
+        </button>
+        <h4 class="modal-title">Pedido GPON:</h4>
+      </div>
+      <div class="modal-body">
+        <div class="panel panel-default">
+          <div class="panel-heading nav navbar-default">
+            <table class="table table-striped table-hover table-condensed">
+              <thead class="table-header">
+                <tr>
+                  <th>Pedido</th>
+                  <th>Tarea</th>
+                  <th>Fecha Ingreso</th>
+                  <th>Técnico</th>
+                  <th>Contacto</th>
+                  <th>Login Gestiona</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="data in gpon.databsucarPedido">
+                  <td>{{data.unepedido}}</td>
+                  <td>{{data.tarea}}</td>
+                  <td>{{data.fecha_creado}}</td>
+                  <td>{{data.engineer_name}}</td>
+                  <td>{{data.mobile_phone}}</td>
+                  <td>{{data.login}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" ng-disabled="contact_form.$invalid" class="btn btn-default"
+        data-dismiss="modal">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="infomodal" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" style="
+  width: 18%;
+  float: right;
+  margin-right: 30px;
+  top: 200px;
+  ">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal">
+        &times;
+      </button>
+      <h4 class="modal-title">En gestión</h4>
+    </div>
+    <div class="modal-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Login Analista</th>
+            <th>Cantidad Marcadas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="data in datacount">
+            <td class="filterable-cell">
+              <i class="fa fa-user" aria-hidden="true"></i> {{data.login}}
+            </td>
+            <td class="filterable-cell">{{data.Conteo}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row">
+        <h5 class="subtitulo2" style="text-align: center">
+          <b>Detalles hoy</b>
+        </h5>
+        <ul style="
+        display: flex;
+        list-style: none;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        ">
+        <li>
+          <span class="label label-success">
+            Finalizados: {{finalizado}}</span>&nbsp;&nbsp;&nbsp;
+          </li>
+          <li>
+            <span class="label label-warning">
+              Devueltos al técnico: {{devuelto}}</span>&nbsp;&nbsp;&nbsp;
+            </li>
+          </ul>
+          <ul style="
+          display: flex;
+          list-style: none;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          padding: 0;
+          ">
+          <li>
+            <span class="label label-danger">
+              Incompletos: {{incompleto}}</span>
+            </li>
+            &nbsp;&nbsp;
+            <li>
+              <span class="label label-info">
+                Sin respuesta: {{sinrespuesta}}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal-dialog modal-lg modal fade"
+  style="width: 25%; float: right;margin-right: 30px; top: 200px; heigth:50%">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal">&times;</button>
+      <h4 class="modal-title">En gestión </h4>
+    </div>
+    <div class="modal-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Login Analista</th>
+            <th>Cantidad Marcadas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="data in datacount">
+            <td class="filterable-cell"><i class="fa fa-user" aria-hidden="true"></i> {{data.login}}</td>
+            <td class="filterable-cell">{{data.Conteo}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul style="display: flex;
+      list-style: none;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;">
+      <h6 class="subtitulo2">Total hoy</h6>
+      <li>
+        <span class="label label-success"> Finalizados: {{finalizado}}</span>&nbsp;&nbsp;&nbsp;
+      </li>
+      <li>
+        <span class="label label-warning"> Devueltos al técnico: {{devuelto}}</span>&nbsp;&nbsp;&nbsp;
+      </li>
+      <li>
+        <span class="label label-danger"> Incompletos: {{incompleto}}</span>
+      </li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="modal-dialog modal-lg modal fade"
+     style="width: 25%; float: right;margin-right: 30px; top: 200px; heigth:50%">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+            <h4 class="modal-title">En gestión </h4>
+        </div>
+        <div class="modal-body">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Login Analista</th>
+                    <th>Cantidad Marcadas</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="data in datacount">
+                    <td class="filterable-cell"><i class="fa fa-user" aria-hidden="true"></i> {{data.login}}</td>
+                    <td class="filterable-cell">{{data.Conteo}}</td>
+                </tr>
+                </tbody>
+            </table>
+            <ul style="display: flex;
+                            list-style: none;
+                            flex-direction: row;
+                            justify-content: flex-start;
+                            align-items: center;">
+                <h6 class="subtitulo2">Total hoy</h6>
+                <li>
+                    <span class="label label-success"> Finalizados: {{finalizado}}</span>&nbsp;&nbsp;&nbsp;
+                </li>
+                <li>
+                    <span class="label label-warning"> Devueltos al técnico: {{devuelto}}</span>&nbsp;&nbsp;&nbsp;
+                </li>
+                <li>
+                    <span class="label label-danger"> Incompletos: {{incompleto}}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-detalle" id="ver_mas" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="exampleModalLabel">
+                    <i class="fa fa-folder-open text-primary" aria-hidden="true"></i> <b>Detalle</b>
+                </h4>
+            </div>
+            
+            <div class="modal-body">
+                
+                <div class="info-card info-card-primary">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <span class="data-label">Número de Pedido</span>
+                            <span class="data-value data-value-highlight">{{dataModal.unepedido || 'Sin Pedido'}}</span>
+                        </div>
+                        <div class="col-xs-6 text-right">
+                            <span class="data-label">Sistema Origen</span>
+                            <span class="label label-primary">{{dataModal.uneSourceSystem || 'N/A'}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="data-group">
+                                <span class="data-label">Tecnología</span>
+                                <span class="data-value"><i class="fa fa-info-circle text-muted" aria-hidden="true"></i> {{dataModal.task_type || 'No especificada'}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="data-group">
+                                <span class="data-label">Categoría</span>
+                                <span class="data-value text-muted">{{dataModal.tasktypecategory || 'No especificada'}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <div class="data-group">
+                                <span class="data-label">Municipio</span>
+                                <span class="data-value"><i class="fa fa-map-marker text-danger" aria-hidden="true"></i> <b>{{dataModal.unemunicipio || 'Sin Municipio'}}</b></span>
+                            </div>
+                        </div>
+                        <div class="col-xs-4">
+                            <div class="data-group">
+                                <span class="data-label">Región</span>
+                                <span class="data-value text-muted">{{dataModal.region || 'Sin Región'}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xs-4">
+                            <div class="data-group">
+                                <span class="data-label">Área</span>
+                                <span class="data-value text-muted">{{dataModal.area || 'Sin Área'}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="data-group">
+                        <span class="data-label">Servicios / Productos Solicitados</span>
+                        <span class="data-value"><i class="fa fa-cube text-muted" aria-hidden="true"></i> {{dataModal.uneproductos || 'Sin Productos'}}</span>
+                    </div>
+                    <hr style="margin: 8px 0; border-color: #f1f2f4;">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <span class="data-label">Velocidad</span>
+                            <span class="data-value text-muted">{{dataModal.datoscola || 'Sin datos'}}</span>
+                        </div>
+                        <div class="col-xs-6">
+                            <span class="data-label">Datos Cola</span>
+                            <span class="data-value text-muted">{{dataModal.datoscola || 'Sin datos'}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card info-card-technical">
+                    <div class="data-group">
+                        <span class="data-label">Dirección MAC del Equipo</span>
+                        <div class="data-code-block" ng-if="dataModal.mac">{{dataModal.mac}}</div>
+                        <span class="text-muted small" ng-if="!dataModal.mac" style="display: block; margin-top: 2px; font-style: italic;">No registra dirección MAC</span>
+                    </div>
+                    
+                    <div class="data-group" style="margin-top: 10px;">
+                        <span class="data-label">Modelo / Tipo de Equipo</span>
+                        <div class="data-code-block" ng-if="dataModal.tipo_equipo">{{dataModal.tipo_equipo.split(',').join('\n')}}</div>
+                        <span class="text-muted small" ng-if="!dataModal.tipo_equipo" style="display: block; margin-top: 2px; font-style: italic;">No registra tipo de equipo</span>
+                    </div>
+
+                    <div class="data-group" style="margin-top: 10px;">
+                        <span class="data-label">Seriales de Hardware</span>
+                        <div class="data-code-block data-code-block-yellow" ng-if="dataModal.serial">{{dataModal.serial.split(',').join('\n')}}</div>
+                        <span class="text-muted small" ng-if="!dataModal.serial" style="display: block; margin-top: 2px; font-style: italic;">No registra seriales</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <span class="data-label">Empresa / Proveedor</span>
+                            <span class="data-value"><i class="fa fa-building-o text-muted" aria-hidden="true"></i> <b>{{dataModal.proveedor || 'No asignado'}}</b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-group">
+                    <span class="data-label">Observaciones registradas en terreno</span>
+                    <div class="data-well">
+                        <i class="fa fa-commenting-o text-muted" aria-hidden="true"></i> {{dataModal.observacion_terreno || 'Sin novedades u observaciones de campo cargadas.'}}
+                    </div>
+                </div>
+
+                <div class="data-group" style="margin-top: 15px;" ng-if="dataModal.observacion">
+                  <span class="data-label">Historial de observaciones de gestión</span>
+                  <div class="data-well">
+                      <ul class="gestion-historial">
+                          <li class="gestion-item" ng-repeat="item in dataModal.observacion.split('|') track by $index" ng-if="item.trim() !== ''">
+                              {{item.trim()}}
+                          </li>
+                      </ul>
+                  </div>
+              </div>
+
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar Detalle</button>
+            </div>
+        </div>
+    </div>
+</div>

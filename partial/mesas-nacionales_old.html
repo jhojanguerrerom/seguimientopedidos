@@ -1,0 +1,1241 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading nav navbar-default">
+                    <ul class="nav nav-tabs">
+                        <li class="active">
+                            <a data-toggle="tab" href="/#mesa1">Soporte Siebel-Edatel-Elite</a>
+                        </li>
+                        <li>
+                            <a data-toggle="tab" href="/#mesa2">Edatel- Soporte LB- Cambios Pto</a>
+                        </li>
+                        <li>
+                            <a data-toggle="tab" href="/#mesa3">Mesa de Validaciones</a>
+                        </li>
+                        <!--<li>
+                            <a data-toggle="tab" href="/#mesa5">Rescate Upgrades</a>
+                        </li>-->
+                        <li>
+                            <a data-toggle="tab" href="/#mesa6">BSC</a>
+                        </li>
+                        <!--<li>
+                            <a data-toggle="tab" href="/#mesa4">Premisas extendidas</a>
+                        </li>-->
+                        <li>
+                            <a data-toggle="tab" href="/#mesa8">Geco</a>
+                        </li>
+                        <li>
+                            <a data-toggle="tab" href="/#registros">Registro y auditoria</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane fade in active" id="mesa1">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table">
+                                    <br>
+                                    <ul class="nav navbar-nav pull-left">
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <b>Soporte Siebel-Edatel-Elite</b> <span
+                                                class="badge badge-default">{{Items1}}</span>
+                                        </li>
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <button class="btn btn-default btn-xs" data-placement="top"
+                                                    data-toggle="tooltip" ng-click="recargaPageGestion(1)"
+                                                    ng-disabled="loading" title="Actualizar" type="button">
+                                                <i aria-hidden="true" class="fa fa-refresh"></i>
+                                            </button>
+                                        </li>
+                                        &nbsp;
+                                    </ul>
+                                    <br><br>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover table-condensed small">
+                                            <thead class="table-header">
+                                            <tr>
+                                                <th class="text-center"><span>Mar.</span></th>
+                                                <th class="text-center"><span>Login</span></th>
+                                                <th class="text-center"><span>Tarea</span></th>
+                                                <th class="text-center"><span>Sistema</span></th>
+                                                <th class="text-center"><span>Cel técnico</span></th>
+                                                <th class="text-center"><span>Nombre técnico</span></th>
+                                                <th class="text-center"><span>Categoría</span></th>
+                                                <th class="text-center"><span>Pedido</span></th>
+                                                <th class="text-center"><span>Tipificacion</span></th>
+                                                <th class="text-center"><span>Tipificacion 2</span></th>
+                                                <th class="text-center"><span>Fecha ingreso</span></th>
+                                                <th class="text-center"><span>Obs. técnico</span></th>
+                                                <th class="text-center"><span>Acción técnico</span></th>
+                                                <th class="text-center"><span>Respuesta</span></th>
+
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-class="{'danger' : data.counter > 3}"
+                                                ng-repeat="data in mesa1">
+                                                <td>
+                                                    <div>
+                                                        <input ng-checked="data.estado == 'En gestión'"
+                                                               ng-click="marcarEngestion(data.id)"
+                                                               ng-model="data.estado"
+                                                               type="checkbox">
+                                                        <!-- <div class="loadingio-spinner-ellipsis-3nun7cb96ao">
+                                                             <div class="ldio-pettsxrv7wj">
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                             </div>
+                                                         </div>-->
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion == galletainfo.login">{{data.login_gestion}}</span>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion != galletainfo.login">{{data.login_gestion}}</span>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" id=i{{$index}}
+                                                            ng-click="CopyPortaPapeles(data.tarea)"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-tooltip="Copiar tarea">{{data.tarea}}
+                                                    </button>
+                                                </td>
+                                                <td>{{data.UneSourceSystem}}</td>
+                                                <td>{{data.num_contacto_tecnico}}</td>
+                                                <td>{{data.nombre_tecnico}}</td>
+                                                <td>{{data.TaskTypeCategory}}</td>
+                                                <td>{{data.pedido}}</td>
+
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option value="Aprovisionar">Aprovisionar</option>
+                                                        <option value="Configurar wifi">Configurar wifi</option>
+                                                        <option value="Configurar tarjetas">Configurar tarjetas</option>
+                                                        <option value="Soporté técnico">Soporté técnico</option>
+                                                        <option value="Código de geocerca">Código de geocerca</option>
+                                                        <option value="Actividad no gestionable">Actividad no
+                                                            gestionable
+                                                        </option>
+                                                        <option value="Reenvió de registros">Reenvió de registros
+                                                        </option>
+                                                        <option value="Forzar cablemodem">Forzar cablemodem</option>
+                                                        <option value="Información de portafolio">Información de
+                                                            portafolio
+                                                        </option>
+                                                        <option value="Validación de parámetros">Validación de
+                                                            parámetros
+                                                        </option>
+                                                        <option ng-if="data.UneSourceSystem == 'EDA'"
+                                                                value="Código de incompleto">Código de incompleto
+                                                        </option>
+                                                        <option ng-if="data.UneSourceSystem == 'EDA'"
+                                                                value="Código de completo">Código de completo
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones2">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option value="Finalizado">Finalizado</option>
+                                                        <option value="No finalizado con éxito">No finalizado con
+                                                            éxito
+                                                        </option>
+                                                        <option value="Devuelto al técnico por mal ingreso">Devuelto al
+                                                            técnico por mal ingreso
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>{{data.hora_ingreso}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs"
+                                                            popover-placement="left"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-popover="{{data.observacion_tecnico}}"
+                                                            uib-tooltip="Observación técnico">
+                                                        <i aria-hidden="true" class="fa fa-commenting"></i>
+                                                    </button>
+                                                </td>
+                                                <td>{{data.accion_tecnico}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" ng-click="GuardarMn(data)"
+                                                            tooltip-placement="top"
+                                                            type="button" uib-tooltip="Guardar">
+                                                        <i aria-hidden="true" class="fa fa-edit"></i>
+                                                    </button>
+                                                    <div ng-show="data.alerta === 'TRUE'"
+                                                         style="display: inline-block;">
+                                                        <button class="btn btn-default btn-xs" data-backdrop="static"
+                                                                data-toggle="modal" ng-hide="data.alerta == 'FALSE'"
+                                                                tooltip-placement="top" type="button"
+                                                                uib-tooltip="La tarea ya pasó por esta mesa anteriormente {{data.counter}} Veces, por favor validar!">
+                                                            <i aria-hidden="true" class="fa fa-exclamation"
+                                                               ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"> </i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="mesa2">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table">
+                                    <br>
+                                    <ul class="nav navbar-nav pull-left">
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <b>Edatel- Soporte LB- Cambios Pto</b> <span
+                                                class="badge badge-default">{{Items2}}</span>
+                                        </li>
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <button class="btn btn-default btn-xs" data-placement="top"
+                                                    data-toggle="tooltip" ng-click="recargaPageGestion(2)"
+                                                    ng-disabled="loading" title="Actualizar" type="button">
+                                                <i aria-hidden="true" class="fa fa-refresh"></i>
+                                            </button>
+                                        </li>
+                                        &nbsp;
+                                    </ul>
+                                    <br><br>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover table-condensed small">
+                                            <thead class="table-header">
+                                            <tr>
+                                                <th class="text-center"><span>Mar.</span></th>
+                                                <th class="text-center"><span>Login</span></th>
+                                                <th class="text-center"><span>Tarea</span></th>
+                                                <th class="text-center"><span>Sistema</span></th>
+                                                <th class="text-center"><span>Cel técnico</span></th>
+                                                <th class="text-center"><span>Nombre técnico</span></th>
+                                                <th class="text-center"><span>Categoría</span></th>
+                                                <th class="text-center"><span>Pedido</span></th>
+                                                <th class="text-center"><span>Tipificacion</span></th>
+                                                <th class="text-center"><span>Tipificacion 2</span></th>
+                                                <th class="text-center"><span>Fecha ingreso</span></th>
+                                                <th class="text-center"><span>Obs. técnico</span></th>
+                                                <th class="text-center"><span>Acción técnico</span></th>
+                                                <th class="text-center"><span>Respuesta</span></th>
+
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-class="{'danger' : data.counter > 3}"
+                                                ng-repeat="data in mesa2">
+                                                <td>
+                                                    <div>
+                                                        <input ng-checked="data.estado == 'En gestión'"
+                                                               ng-click="marcarEngestion(data.id)"
+                                                               ng-model="data.estado"
+                                                               type="checkbox">
+                                                        <!-- <div class="loadingio-spinner-ellipsis-3nun7cb96ao">
+                                                             <div class="ldio-pettsxrv7wj">
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                             </div>
+                                                         </div>-->
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion == galletainfo.login">{{data.login_gestion}}</span>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion != galletainfo.login">{{data.login_gestion}}</span>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" id=i{{$index}}
+                                                            ng-click="CopyPortaPapeles(data.tarea)"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-tooltip="Copiar tarea">{{data.tarea}}
+                                                    </button>
+                                                </td>
+                                                <td>{{data.UneSourceSystem}}</td>
+                                                <td>{{data.num_contacto_tecnico}}</td>
+                                                <td>{{data.nombre_tecnico}}</td>
+                                                <td>{{data.TaskTypeCategory}}</td>
+                                                <td>{{data.pedido}}</td>
+
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option value="Cambio de puerto/Actualizar infra / replanteo">
+                                                            Cambio de puerto/Actualizar infra / replanteo
+                                                        </option>
+                                                        <option value="Actividad no gestionable">Actividad no
+                                                            gestionable
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones2">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option value="Finalizado">Finalizado</option>
+                                                        <option value="No finalizado con éxito">No finalizado con
+                                                            éxito
+                                                        </option>
+                                                        <option value="Devuelto al técnico por mal ingreso">Devuelto al
+                                                            técnico por mal ingreso
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>{{data.hora_ingreso}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs"
+                                                            popover-placement="left"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-popover="{{data.observacion_tecnico}}"
+                                                            uib-tooltip="Observación técnico">
+                                                        <i aria-hidden="true" class="fa fa-commenting"></i>
+                                                    </button>
+                                                </td>
+                                                <td>{{data.accion_tecnico}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" ng-click="GuardarMn(data)"
+                                                            tooltip-placement="top"
+                                                            type="button" uib-tooltip="Guardar">
+                                                        <i aria-hidden="true" class="fa fa-edit"></i>
+                                                    </button>
+                                                    <div ng-show="data.alerta === 'TRUE'"
+                                                         style="display: inline-block;">
+                                                        <button class="btn btn-default btn-xs" data-backdrop="static"
+                                                                data-toggle="modal" ng-hide="data.alerta == 'FALSE'"
+                                                                tooltip-placement="top" type="button"
+                                                                uib-tooltip="La tarea ya pasó por esta mesa anteriormente {{data.counter}} Veces, por favor validar!">
+                                                            <i aria-hidden="true" class="fa fa-exclamation"
+                                                               ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"> </i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="mesa3">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table">
+                                    <br>
+                                    <ul class="nav navbar-nav pull-left">
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <b>Mesa de Validaciones</b> <span
+                                                class="badge badge-default">{{Items3}}</span>
+                                        </li>
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <button class="btn btn-default btn-xs" data-placement="top"
+                                                    data-toggle="tooltip" ng-click="recargaPageGestion(3)"
+                                                    ng-disabled="loading" title="Actualizar" type="button">
+                                                <i aria-hidden="true" class="fa fa-refresh"></i>
+                                            </button>
+                                        </li>
+                                        &nbsp;
+                                    </ul>
+                                    <br><br>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover table-condensed small">
+                                            <thead class="table-header">
+                                            <tr>
+                                                <th class="text-center"><span>Mar.</span></th>
+                                                <th class="text-center"><span>Login</span></th>
+                                                <th class="text-center"><span>Tarea</span></th>
+                                                <th class="text-center"><span>Sistema</span></th>
+                                                <th class="text-center"><span>Cel técnico</span></th>
+                                                <th class="text-center"><span>Nombre técnico</span></th>
+                                                <th class="text-center"><span>Categoría</span></th>
+                                                <th class="text-center"><span>Pedido</span></th>
+                                                <th class="text-center"><span>Tipificacion</span></th>
+                                                <th class="text-center"><span>Tipificacion 2</span></th>
+                                                <th class="text-center"><span>Fecha ingreso</span></th>
+                                                <th class="text-center"><span>Obs. técnico</span></th>
+                                                <th class="text-center"><span>Acción técnico</span></th>
+                                                <th class="text-center"><span>Respuesta</span></th>
+
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-class="{'danger' : data.counter > 3}" ng-repeat="data in mesa3">
+                                                <td>
+                                                    <div>
+                                                        <input ng-checked="data.estado == 'En gestión'"
+                                                               ng-click="marcarEngestion(data.id)"
+                                                               ng-model="data.estado"
+                                                               type="checkbox">
+                                                        <!-- <div class="loadingio-spinner-ellipsis-3nun7cb96ao">
+                                                             <div class="ldio-pettsxrv7wj">
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                             </div>
+                                                         </div>-->
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion == galletainfo.login">{{data.login_gestion}}</span>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion != galletainfo.login">{{data.login_gestion}}</span>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" id=i{{$index}}
+                                                            ng-click="CopyPortaPapeles(data.tarea)"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-tooltip="Copiar tarea">{{data.tarea}}
+                                                    </button>
+                                                </td>
+                                                <td>{{data.UneSourceSystem}}</td>
+                                                <td>{{data.num_contacto_tecnico}}</td>
+                                                <td>{{data.nombre_tecnico}}</td>
+                                                <td>{{data.TaskTypeCategory}}</td>
+                                                <td>{{data.pedido}}</td>
+
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option value="Cierre con llamada">Cierre con llamada</option>
+                                                        <option value="Validación de parámetros">Validación de
+                                                            parámetros
+                                                        </option>
+                                                        <option value="Código de incompleto">Código de incompleto
+                                                        </option>
+                                                        <option value="Código de completo">Código de completo</option>
+                                                        <option value="Actividad no gestionable">Actividad no
+                                                            gestionable
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones2">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option value="Finalizado">Finalizado</option>
+                                                        <option value="No finalizado con éxito">No finalizado con
+                                                            éxito
+                                                        </option>
+                                                        <option value="Devuelto al técnico por mal ingreso">Devuelto al
+                                                            técnico por mal ingreso
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>{{data.hora_ingreso}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs"
+                                                            popover-placement="left"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-popover="{{data.observacion_tecnico}}"
+                                                            uib-tooltip="Observación técnico">
+                                                        <i aria-hidden="true" class="fa fa-commenting"></i>
+                                                    </button>
+                                                </td>
+                                                <td>{{data.accion_tecnico}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" ng-click="GuardarMn(data)"
+                                                            tooltip-placement="top"
+                                                            type="button" uib-tooltip="Guardar">
+                                                        <i aria-hidden="true" class="fa fa-edit"></i>
+                                                    </button>
+                                                    <div ng-show="data.alerta === 'TRUE'"
+                                                         style="display: inline-block;">
+                                                        <button class="btn btn-default btn-xs" data-backdrop="static"
+                                                                data-toggle="modal" ng-hide="data.alerta == 'FALSE'"
+                                                                tooltip-placement="top" type="button"
+                                                                uib-tooltip="La tarea ya pasó por esta mesa anteriormente {{data.counter}} Veces, por favor validar!">
+                                                            <i aria-hidden="true" class="fa fa-exclamation"
+                                                               ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"> </i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="mesa6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table">
+                                    <br>
+                                    <ul class="nav navbar-nav pull-left">
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <b>BSC</b> <span class="badge badge-default">{{Items6}}</span>
+                                        </li>
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <button class="btn btn-default btn-xs" data-placement="top"
+                                                    data-toggle="tooltip" ng-click="recargaPageGestion(6)"
+                                                    ng-disabled="loading" title="Actualizar" type="button">
+                                                <i aria-hidden="true" class="fa fa-refresh"></i>
+                                            </button>
+                                        </li>
+                                        &nbsp;
+                                    </ul>
+                                    <br><br>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover table-condensed small">
+                                            <thead class="table-header">
+                                            <tr>
+                                                <th class="text-center"><span>Mar.</span></th>
+                                                <th class="text-center"><span>Login</span></th>
+                                                <th class="text-center"><span>Tarea</span></th>
+                                                <th class="text-center"><span>Sistema</span></th>
+                                                <th class="text-center"><span>Cel técnico</span></th>
+                                                <th class="text-center"><span>Nombre técnico</span></th>
+                                                <th class="text-center"><span>Categoría</span></th>
+                                                <th class="text-center"><span>Pedido</span></th>
+                                                <th class="text-center"><span>Tipificación</span></th>
+                                                <th class="text-center"><span>Tipificación 2</span></th>
+                                                <th class="text-center"><span>Fecha ingreso</span></th>
+                                                <th class="text-center"><span>Obs. técnico</span></th>
+                                                <th class="text-center"><span>Acción técnico</span></th>
+                                                <th class="text-center"><span>ATA?</span></th>
+                                                <th class="text-center"><span>Tecnología</span></th>
+                                                <th class="text-center"><span>Respuesta</span></th>
+
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-class="{'danger' : data.counter > 3}" ng-repeat="data in mesa6">
+                                                <td>
+                                                    <div>
+                                                        <input ng-checked="data.estado == 'En gestión'"
+                                                               ng-click="marcarEngestion(data.id)"
+                                                               ng-model="data.estado"
+                                                               type="checkbox">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion == galletainfo.login">{{data.login_gestion}}</span>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion != galletainfo.login">{{data.login_gestion}}</span>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" id=i{{$index}}
+                                                            ng-click="CopyPortaPapeles(data.tarea)"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-tooltip="Copiar tarea">{{data.tarea}}
+                                                    </button>
+                                                </td>
+                                                <td>{{data.UneSourceSystem}}</td>
+                                                <td>{{data.num_contacto_tecnico}}</td>
+                                                <td>{{data.nombre_tecnico}}</td>
+                                                <td>{{data.TaskTypeCategory}}</td>
+                                                <td>{{data.pedido}}</td>
+
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones" style="width: 120px">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option
+                                                                value="Aprovisionar">
+                                                            Aprovisionar
+                                                        </option>
+                                                        <option
+                                                                value="Configurar wifi">Configurar wifi
+                                                        </option>
+                                                        <option ng-if="data.tecnologia !== 'GPON'"
+                                                                value="Configurar tarjetas">Configurar tarjetas
+                                                        </option>
+                                                        <option
+                                                                value="Soporté técnico">Soporté técnico
+                                                        </option>
+                                                        <option
+                                                                value="Código de geocerca">Código de geocerca
+                                                        </option>
+                                                        <option ng-if="data.tecnologia !== 'GPON'"
+                                                                value="Actividad no gestionable">Actividad no
+                                                            gestionable
+                                                        </option>
+                                                        <option ng-if="data.tecnologia !== 'GPON'"
+                                                                value="Reenvió de registros">Reenvió de registros
+                                                        </option>
+                                                        <option ng-if="data.tecnologia !== 'GPON'"
+                                                                value="Forzar cablemodem">Forzar cablemodem
+                                                        </option>
+                                                        <option ng-if="data.tecnologia !== 'GPON'"
+                                                                value="Información de portafolio">Información de
+                                                            portafolio
+                                                        </option>
+                                                        <option
+                                                                value="Código de incompleto">Código de incompleto
+                                                        </option>
+                                                        <option
+                                                                value="Código de completo">Código de completo
+                                                        </option>
+                                                        <option
+                                                                value="Cambio equipo">Cambio equipo
+                                                        </option>
+                                                        <option ng-if="data.tecnologia == 'GPON'"
+                                                                value="Actualizar Infra">Actualizar Infra
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="Estabilizar Pon">Estabilizar Pon
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="Configurar VLAN">Configurar VLAN
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON' || data.tecnologia.indexOf('HFC') !== -1"
+                                                                value="Contingencia">
+                                                            Contingencia
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'" value="Red ocupada">
+                                                            Red ocupada
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'" value="Puertos Lan">
+                                                            Puertos Lan
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="Cierre CBAPON">Cierre CBAPON
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="Validación general">Validación general
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'" value="Nap Trocado">
+                                                            Nap Trocado
+                                                        </option>
+
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="Reenvió Registros">Reenvió Registros
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="IP navegación">IP navegación
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="No navega la velocidad contratada">No navega la
+                                                            velocidad contratada
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="Pendiente por cobertura">Pendiente por
+                                                            cobertura
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'" value="Crear CR">
+                                                            Crear CR
+                                                        </option>
+                                                        <option ng-if="data.tecnologia === 'GPON'"
+                                                                value="Solicitud innecesaria">Solicitud innecesaria
+                                                        </option>
+                                                        <option
+                                                                value="Validación de parámetros">Validación de
+                                                            parámetros
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-model="data.tipificaciones2" style="width: 120px">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option value="Finalizado">Finalizado</option>
+                                                        <option value="No finalizado con éxito">No finalizado con
+                                                            éxito
+                                                        </option>
+                                                        <option value="Devuelto al técnico por mal ingreso">Devuelto al
+                                                            técnico por mal ingreso
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                                <td>{{data.hora_ingreso}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs"
+                                                            popover-placement="left"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-popover="{{data.observacion_tecnico}}"
+                                                            uib-tooltip="Observación técnico">
+                                                        <i aria-hidden="true" class="fa fa-commenting"></i>
+                                                    </button>
+                                                </td>
+                                                <td>{{data.accion_tecnico}}</td>
+                                                <td>
+                                                    {{data.activacion_ata}}
+                                                </td>
+                                                <td>
+                                                    {{data.tecnologia}}
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" ng-click="GuardarMn(data)"
+                                                            tooltip-placement="top"
+                                                            type="button" uib-tooltip="Guardar">
+                                                        <i aria-hidden="true" class="fa fa-edit"></i>
+                                                    </button>
+                                                    <div ng-show="data.alerta === 'TRUE'"
+                                                         style="display: inline-block;">
+                                                        <button class="btn btn-default btn-xs" data-backdrop="static"
+                                                                data-toggle="modal" ng-hide="data.alerta == 'FALSE'"
+                                                                tooltip-placement="top" type="button"
+                                                                uib-tooltip="La tarea ya pasó por esta mesa anteriormente {{data.counter}} Veces, por favor validar!">
+                                                            <i aria-hidden="true" class="fa fa-exclamation"
+                                                               ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"> </i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="mesa8">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table">
+                                    <br>
+                                    <ul class="nav navbar-nav pull-left">
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <b>Geco</b> <span
+                                                class="badge badge-default">{{Items8}}</span>
+                                        </li>
+
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <button class="btn btn-default btn-xs" data-placement="top"
+                                                    data-toggle="tooltip" ng-click="recargaPageGestion(8)"
+                                                    ng-disabled="loading" title="Actualizar" type="button">
+                                                <i aria-hidden="true" class="fa fa-refresh"></i>
+                                            </button>
+                                        </li>
+                                        &nbsp;
+                                    </ul>
+                                    <br><br>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover table-condensed small">
+                                            <thead class="table-header">
+                                            <tr>
+                                                <th class="text-center"><span>Mar.</span></th>
+                                                <th class="text-center"><span>Login</span></th>
+                                                <th class="text-center"><span>Tarea</span></th>
+                                                <th class="text-center"><span>Sistema</span></th>
+                                                <th class="text-center"><span>Cel técnico</span></th>
+                                                <th class="text-center"><span>Nombre técnico</span></th>
+                                                <th class="text-center"><span>Categoría</span></th>
+                                                <th class="text-center"><span>T. Solicitud</span></th>
+                                                <th class="text-center"><span>Fecha ingreso</span></th>
+                                                <th class="text-center"><span>Obs. técnico</span></th>
+                                                <th class="text-center"><span>Region</span></th>
+                                                <th class="text-center"><span>Acción técnico</span></th>
+                                                <th class="text-center"><span>Acción asesor</span></th>
+                                                <th class="text-center"><span>Acción asesor 2</span></th>
+                                                <th class="text-center"><span>Respuesta</span></th>
+
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-class="{'danger' : data.counter > 3}" ng-repeat="dataGeco in mesa8">
+                                                <td>
+                                                    <div>
+                                                        <input ng-checked="dataGeco.estado == 'En gestión'"
+                                                               ng-click="marcarEngestion(dataGeco.id)"
+                                                               ng-model="dataGeco.estado"
+                                                               type="checkbox">
+                                                        <!--<div class="loadingio-spinner-ellipsis-3nun7cb96ao" ng-show="loading">
+                                                             <div class="ldio-pettsxrv7wj">
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                                 <div></div>
+                                                             </div>
+                                                         </div>-->
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="dataGeco.login_gestion == galletainfo.login">{{dataGeco.login_gestion}}</span>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="dataGeco.login_gestion != galletainfo.login">{{dataGeco.login_gestion}}</span>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs" id=i{{$index}}
+                                                            ng-click="CopyPortaPapeles(dataGeco.tarea)"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-tooltip="Copiar tarea">{{dataGeco.tarea}}
+                                                    </button>
+                                                </td>
+                                                <td>{{dataGeco.UneSourceSystem}}</td>
+                                                <td>{{dataGeco.num_contacto_tecnico}}</td>
+                                                <td>{{dataGeco.nombre_tecnico}}</td>
+                                                <td>{{dataGeco.TaskTypeCategory}}</td>
+                                                <td>{{dataGeco.tipo_solicitud}}</td>
+                                                <td>{{dataGeco.hora_ingreso}}</td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs"
+                                                            ng-disabled="dataGeco.login_gestion === ''"
+                                                            popover-placement="left"
+                                                            tooltip-placement="top" type="button"
+                                                            uib-popover="{{dataGeco.observacion_tecnico}}"
+                                                            uib-tooltip="Observación técnico">
+                                                        <i aria-hidden="true" class="fa fa-commenting"
+                                                           ng-disabled="dataGeco.login_gestion === ''"></i>
+                                                    </button>
+                                                </td>
+                                                <td>{{dataGeco.region}}</td>
+                                                <td>{{dataGeco.accion_tecnico}}</td>
+                                                <td>
+                                                    {{dataGeco.tipificaciones}}
+                                                </td>
+                                                <td>
+                                                    <select class="btn btn-default btn-xs grupo-select"
+                                                            ng-disabled="dataGeco.login_gestion === ''"
+                                                            ng-model="dataGeco.tipificaciones2" style="max-width: 120px">
+                                                        <option selected value="">Seleccione</option>
+                                                        <option ng-if="dataGeco.accion_tecnico != 'Ubicar Usuario' && dataGeco.accion_tecnico != 'Sin trabajo'"
+                                                                value="Nivelado">
+                                                            Nivelado
+                                                        </option>
+                                                        <option ng-if="dataGeco.accion_tecnico != 'Ubicar Usuario' && dataGeco.accion_tecnico != 'Sin trabajo'"
+                                                                value="Sin Recursos">Sin Recursos
+                                                        </option>
+                                                        <option ng-if="dataGeco.accion_tecnico != 'Ubicar Usuario' && dataGeco.accion_tecnico != 'Sin trabajo'"
+                                                                value="Devuelto por mal ingreso">Devuelto por mal
+                                                            ingreso
+                                                        </option>
+                                                        <option ng-if="dataGeco.accion_tecnico == 'Ubicar Usuario'"
+                                                                value="Usuario ubicado">Usuario ubicado
+                                                        </option>
+                                                        <option ng-if="dataGeco.accion_tecnico == 'Ubicar Usuario'"
+                                                                value="Usuario no ubicado">Usuario no ubicado
+                                                        </option>
+                                                        <option ng-if="dataGeco.accion_tecnico == 'Ubicar Usuario'"
+                                                                value="Devuelto por mal ingreso">Devuelto por mal
+                                                            ingreso
+                                                        </option>
+                                                        <option ng-if="dataGeco.accion_tecnico == 'Sin trabajo'"
+                                                                value="Cargado">Cargado
+                                                        </option>
+                                                        <option ng-if="dataGeco.accion_tecnico == 'Sin trabajo'"
+                                                                value="Sin trabajo">Sin trabajo
+                                                        </option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-default btn-xs"
+                                                            ng-click="GuardarMn(dataGeco)"
+                                                            ng-disabled="dataGeco.login_gestion === null"
+                                                            tooltip-placement="top"
+                                                            type="button" uib-tooltip="Guardar">
+                                                        <i aria-hidden="true" class="fa fa-edit"></i>
+                                                    </button>
+                                                    <div ng-show="dataGeco.alerta === 'TRUE' && dataGeco.tarea != '00000000'"
+                                                         style="display: inline-block;">
+                                                        <button class="btn btn-default btn-xs" data-backdrop="static"
+                                                                data-toggle="modal" ng-hide="dataGeco.alerta == 'FALSE'"
+                                                                tooltip-placement="top" type="button"
+                                                                uib-tooltip="La tarea ya pasó por esta mesa anteriormente {{dataGeco.counter}} veces, por favor validar!">
+                                                            <i aria-hidden="true" class="fa fa-exclamation"
+                                                               ng-class="{'parpadeo-rojo': dataGeco.counter > 3 && dataGeco.tarea != '00000000', 'red': dataGeco.counter > 0}"> </i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="registros">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <br>
+                                <ul class="nav navbar-nav pull-left">
+                                    <li>
+                                        &nbsp;
+                                        <b>Registros y auditoria</b> <span
+                                            class="badge badge-default">{{Items5}}</span>
+                                    </li>
+                                </ul>
+
+                                <ul class="nav navbar-nav pull-right">
+
+                                    <li>
+                                        &nbsp;
+                                        <select class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+
+                                                ng-model="mn.mesas" style="width: 180px">
+                                            <option value="Todos">Todas las mesas</option>
+                                            <option value="Mesa 1">Soporte Siebel-Edatel-Elite</option>
+                                            <option value="Mesa 2">Edatel- Soporte LB- Cambios Pto</option>
+                                            <option value="Mesa 3">Mesa de Validaciones</option>
+                                            <option value="Mesa 6">BSC</option>
+                                            <option value="Geco">Geco</option>
+                                        </select>
+                                    </li>
+
+                                    <li>
+                                        &nbsp;
+                                        <input autocomplete="off"
+                                               class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                               date-format="yyyy-MM-dd" date-only
+                                               datetime-picker=""
+                                               id="fechaini"
+                                               name="fechaini" ng-model="mn.fechaini" placeholder="Fecha Inicial"
+                                               style="width: 130px"
+                                               type="text"/>
+                                        <i class="fa fa-calendar fa-fw"></i>
+                                        <input autocomplete="off"
+                                               class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                               date-format="yyyy-MM-dd" date-only
+                                               datetime-picker=""
+                                               id="fechafin"
+                                               name="fechafin" ng-model="mn.fechafin" placeholder="Fecha Final"
+                                               style="width: 130px"
+                                               type="text"/>
+                                        <i class="fa fa-calendar fa-fw"></i>
+                                    </li>
+                                    <li>
+                                        &nbsp;
+                                        <select class="btn btn-default btn-xs"
+                                                ng-model="mn.concepto">
+                                            <option value="">Seleccione concepto</option>
+                                            <option value="login_gestion">Asesor</option>
+                                            <option value="tarea">Tarea</option>
+                                            <option value="TaskTypeCategory">Categoría</option>
+                                            <option value="accion_tecnico">Acción técnico</option>
+                                        </select>
+                                    </li>
+                                    <li>
+                                        &nbsp;
+                                        <input autocomplete="off" class="btn btn-default btn-xs" ng-model="mn.buscar"
+                                               placeholder="Buscar concepto" type="text"/>&nbsp;
+                                        <button class="btn btn-default btn-xs" ng-click="registrosMn(mn)"
+                                                ng-disabled="loading"
+                                                type="button">
+                                            <i aria-hidden="true" class="fa fa-search"></i>
+                                        </button>
+
+                                    </li>
+                                    <li>
+                                        &nbsp;
+                                        <button class="btn btn-success btn-xs" data-placement="top"
+                                                ng-click="csvToip(mn)"
+                                                ng-disabled="loading" title="Exportar" title="Exportar Registros"
+                                                tooltip type="button">
+                                            <i aria-hidden="true" class="fa fa-cloud-download"> </i>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        &nbsp;
+                                        <button class="btn btn-default btn-xs" data-placement="top"
+                                                data-toggle="tooltip" ng-click="recargaPageGestion(5)"
+                                                ng-disabled="loading" title="Actualizar" type="button">
+                                            <i aria-hidden="true" class="fa fa-refresh"></i>
+                                        </button>
+                                    </li>
+                                    &nbsp;
+                                </ul>
+                                <br><br>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover table-condensed small">
+                                        <thead class="table-header">
+                                        <tr>
+                                            <th class="text-center"><span>Asesor</span></th>
+                                            <th class="text-center"><span>Tarea</span></th>
+                                            <th class="text-center"><span>Sistema</span></th>
+                                            <th class="text-center"><span>Categoría</span></th>
+                                            <th class="text-center"><span>Pedido</span></th>
+                                            <th class="text-center"><span>Mesa</span></th>
+                                            <th class="text-center"><span>Tipificación</span></th>
+                                            <th class="text-center"><span>Tipificación 2</span></th>
+                                            <th class="text-center"><span>Obs. técnico</span></th>
+                                            <th class="text-center"><span>Acción técnico</span></th>
+                                            <th class="text-center"><span>Obs. asesor</span></th>
+                                            <th class="text-center"><span>Ver +</span></th>
+
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="data in registros">
+
+                                            <td>
+                                                <button class="btn btn-default btn-xs" id=p{{$index}}
+                                                        ng-click="CopyPortaPapeles(data.login_gestion)"
+                                                        tooltip-placement="top"
+                                                        type="button" uib-tooltip="Asesor">
+                                                    {{data.login_gestion}}
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-default btn-xs" id=p{{$index}}
+                                                        ng-click="CopyPortaPapeles(data.tarea)"
+                                                        tooltip-placement="top"
+                                                        type="button" uib-tooltip="Copiar pedido">{{data.tarea}}
+                                                </button>
+                                            </td>
+                                            <td>{{data.UneSourceSystem}}</td>
+                                            <td>
+                                                <button class="btn btn-default btn-xs" id=p{{$index}}
+                                                        ng-if="data.TaskTypeCategory"
+                                                        ng-click="CopyPortaPapeles(data.TaskTypeCategory)"
+                                                        tooltip-placement="top"
+                                                        type="button" uib-tooltip="Copiar Categoría">
+                                                    {{data.TaskTypeCategory}}
+                                                </button>
+                                            </td>
+                                            <td>{{data.pedido}}</td>
+                                            <td>{{data.mesa}}</td>
+                                            <td>
+                                                <select class="btn btn-default btn-xs grupo-select"
+                                                        disabled ng-model="data.tipificacion"
+                                                        style="width: 180px">
+                                                    <option value="Cambio de puerto/Actualizar infra / replanteo">
+                                                        Cambio de puerto/Actualizar infra / replanteo
+                                                    </option>
+                                                    <option value="Código de geocerca">Código de geocerca</option>
+                                                    <option value="Cierre con llamada">Cierre con llamada</option>
+                                                    <option value="Validación de parámetros">Validación de
+                                                        parámetros
+                                                    </option>
+                                                    <option value="Código de incompleto">Código de incompleto
+                                                    </option>
+                                                    <option value="Código de completo">Código de completo</option>
+                                                    <option value="Actividad no gestionable">Actividad no
+                                                        gestionable
+                                                    </option>
+                                                    <option value="Aprovisionar">Aprovisionar</option>
+                                                    <option value="Cierre con llamada">Cierre con llamada</option>
+                                                    <option value="Configurar wifi">Configurar wifi</option>
+                                                    <option value="Confirmar infraestructura">Confirmar
+                                                        infraestructura
+                                                    </option>
+                                                    <option value="Configurar tarjetas">Configurar tarjetas</option>
+                                                    <option value="Finalizado">Finalizado</option>
+                                                    <option value="Pendiente">Pendiente</option>
+                                                    <option value="Soporté técnico">Soporté técnico</option>
+                                                    <option value="Reenvió de registros">Reenvió de registros
+                                                    </option>
+                                                    <option value="Forzar cablemodem">Forzar cablemodem</option>
+                                                    <option value="Información de portafolio">Información de
+                                                        portafolio
+                                                    </option>
+
+
+                                                    <option
+                                                            value="Aprovisionar">
+                                                        Aprovisionar
+                                                    </option>
+                                                    <option
+                                                            value="Configurar wifi">Configurar wifi
+                                                    </option>
+                                                    <option
+                                                            value="Configurar tarjetas">Configurar tarjetas
+                                                    </option>
+                                                    <option
+                                                            value="Soporté técnico">Soporté técnico
+                                                    </option>
+                                                    <option
+                                                            value="Código de geocerca">Código de geocerca
+                                                    </option>
+                                                    <option
+                                                            value="Actividad no gestionable">Actividad no
+                                                        gestionable
+                                                    </option>
+                                                    <option
+                                                            value="Reenvió de registros">Reenvió de registros
+                                                    </option>
+                                                    <option
+                                                            value="Forzar cablemodem">Forzar cablemodem
+                                                    </option>
+                                                    <option
+                                                            value="Información de portafolio">Información de
+                                                        portafolio
+                                                    </option>
+                                                    <option
+                                                            value="Código de incompleto">Código de incompleto
+                                                    </option>
+                                                    <option
+                                                            value="Código de completo">Código de completo
+                                                    </option>
+                                                    <option
+                                                            value="Cambio equipo">Cambio equipo
+                                                    </option>
+                                                    <option
+                                                            value="Actualizar Infra">Actualizar Infra
+                                                    </option>
+                                                    <option
+                                                            value="Estabilizar Pon">Estabilizar Pon
+                                                    </option>
+                                                    <option
+                                                            value="Configurar VLAN">Configurar VLAN
+                                                    </option>
+                                                    <option value="Contingencia">
+                                                        Contingencia
+                                                    </option>
+                                                    <option value="Red ocupada">
+                                                        Red ocupada
+                                                    </option>
+                                                    <option value="Puertos Lan">
+                                                        Puertos Lan
+                                                    </option>
+                                                    <option
+                                                            value="Cierre CBAPON">Cierre CBAPON
+                                                    </option>
+                                                    <option
+                                                            value="Validación general">Validación general
+                                                    </option>
+                                                    <option value="Nap Trocado">
+                                                        Nap Trocado
+                                                    </option>
+
+                                                    <option
+                                                            value="Reenvió Registros">Reenvió Registros
+                                                    </option>
+                                                    <option
+                                                            value="IP navegación">IP navegación
+                                                    </option>
+                                                    <option
+                                                            value="No navega la velocidad contratada">No navega la
+                                                        velocidad contratada
+                                                    </option>
+                                                    <option
+                                                            value="Pendiente por cobertura">Pendiente por
+                                                        cobertura
+                                                    </option>
+                                                    <option value="Crear CR">
+                                                        Crear CR
+                                                    </option>
+                                                    <option
+                                                            value="Solicitud innecesaria">Solicitud innecesaria
+                                                    </option>
+                                                    <option
+                                                            value="Validación de parámetros">Validación de
+                                                        parámetros
+                                                    </option>
+                                                    <option
+                                                            value="Nivelar Técnico Completo">Nivelar Técnico
+                                                        Completo
+                                                    </option>
+                                                    <option
+                                                            value="Nivelar Técnico Medio">Nivelar Técnico Medio
+                                                    </option>
+                                                    <option
+                                                            value="Ubicar usuario">Ubicar usuario
+                                                    </option>
+                                                    <option
+                                                            value="Cargar trabajo">Cargar trabajo
+                                                    </option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="btn btn-default btn-xs grupo-select"
+                                                        disabled ng-model="data.tipificacion_2"
+                                                        style="width: 180px">
+                                                    <option value="Finalizado">Finalizado</option>
+                                                    <option value="No finalizado con éxito">No finalizado con
+                                                        éxito
+                                                    </option>
+                                                    <option value="Devuelto al técnico por mal ingreso">Devuelto al
+                                                        técnico por mal ingreso
+                                                    </option>
+                                                    <option value="Nivelado">Nivelado</option>
+                                                    <option value="Sin Recursos">Sin Recursos</option>
+                                                    <option
+                                                            value="Cargado">Cargado
+                                                    </option>
+                                                    <option
+                                                            value="Sin trabajo">Sin trabajo
+                                                    </option>
+                                                </select>
+                                            </td>
+
+                                            <td>
+                                                <button class="btn btn-default btn-xs"
+                                                        popover-placement="left"
+                                                        tooltip-placement="top" type="button"
+                                                        uib-popover="{{data.observacion_tecnico}}"
+                                                        uib-tooltip="Observación técnico">
+                                                    <i aria-hidden="true" class="fa fa-commenting"></i>
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-default btn-xs" id=p{{$index}}
+                                                        ng-click="CopyPortaPapeles(data.accion_tecnico)"
+                                                        tooltip-placement="top"
+                                                        type="button" uib-tooltip="Acción técnico">
+                                                    {{data.accion_tecnico}}
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-default btn-xs"
+                                                        popover-placement="left"
+                                                        tooltip-placement="top" type="button"
+                                                        uib-popover="{{data.observacion_gestion}}"
+                                                        uib-tooltip="Observación gestión">
+                                                    <i aria-hidden="true" class="fa fa-commenting"></i>
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-default btn-xs" ng-click="ver_masss(data)"
+                                                        popover-placement="left"
+                                                        popover-title="Ver mas" tooltip-placement="top"
+                                                        type="button" uib-popover-html="dataContent"
+                                                        uib-tooltip="Ver mas">
+                                                    <i aria-hidden="true" class="fa fa-plus"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="text-center">
+                                    <ul boundary-links="true" class="pagination-sm" first-text="Primero"
+                                        items-per-page="pageSize"
+                                        last-text="Último" max-size="5" next-text="&#8674;"
+                                        ng-change="pageChanged()" ng-model="currentPage"
+                                        previous-text="&#8672;" rotate="true" total-items="totalItems"
+                                        uib-pagination></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br>

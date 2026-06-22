@@ -1,0 +1,195 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <b><i class="fa fa-bars" aria-hidden="true"></i> Histórico de
+                        Registros Network</b>
+                    <span style="color: red" class="pull-right"><i class="fa fa-exclamation-triangle warning"
+                            aria-hidden="true" ng-hide="errorDatos==null"></i>
+                        {{errorDatos}}</span>
+                    <ul class="nav navbar-nav navbar-right">
+                        <div class="col-md-1 col-xs-1">
+                            <div data-ng-if="loading">
+                                <img title="Esperando respuesta" data-placement="top" src="img/loader.gif" />
+                            </div>
+                        </div>
+                        &nbsp;
+                    </ul>
+                </div>
+                <div class="panel-heading nav navbar-default">
+                    <div class="col-lg-12 col-xs-10">
+                        <ul class="nav navbar-nav navbar-right">
+                            <li class="nav navbar-nav"
+                                ng-class="csvPend == false?'animated bounceOutRight':'animated bounceInRight'"
+                                ng-show="csvPend==true">
+                                <span class="label label-primary">Se exportaron: {{counter}} Registros</span>&nbsp;
+                            </li>
+                            <li>
+                                Registros:
+                                <span class="badge badge-default">{{totalItems}}</span>
+                                &nbsp;
+                            </li>
+                            <li>
+                                <input style="width: 130px" type="text" name="fechaini" id="fechaini"
+                                    class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                    ng-model="RegistrosNetwork.fechaini" placeholder="Fecha Inicial" datetime-picker=""
+                                    date-format="yyyy-MM-dd" date-only autocomplete="off" />
+                                <i class="fa fa-calendar fa-fw"></i>
+                                <input style="width: 130px" placeholder="Fecha Final" type="text" name="fechafin"
+                                    id="fechafin" class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                    ng-model="RegistrosNetwork.fechafin" datetime-picker="" date-format="yyyy-MM-dd"
+                                    date-only autocomplete="off" />
+                                <i class="fa fa-calendar fa-fw"></i>
+                                &nbsp;
+                            </li>
+                            <li>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default btn-xs" tooltip-placement="top"
+                                        uib-tooltip="Buscar" ng-click="buscarRegistrosNetwork(RegistrosNetwork)"
+                                        ng-disabled="loading">
+                                        <i class="fa fa-search" aria-hidden="true"> </i>
+                                    </button>
+                                </div>
+                                &nbsp;
+                            </li>
+
+                            <li>
+                                <button type="button" ng-show="galletainfo.PERFIL !== '8'"
+                                    class="btn btn-success btn-xs" tooltip-placement="top" uib-tooltip="Exportar"
+                                    ng-click="csvRegistros()" ng-disabled="loading">
+                                    <i class="fa fa-cloud-download" aria-hidden="true"> </i>
+                                </button>
+                                &nbsp;
+                            </li>
+                            <b>
+                                <input type="text" name="tarea" id="pedido" class="btn btn-default btn-xs"
+                                    ng-model="tarea" placeholder="Buscar tarea" autocomplete="off" />&nbsp;
+
+                                <button class="btn btn-default btn-xs" data-toggle="modal" tooltip-placement="top"
+                                    uib-tooltip="Buscar" ng-click="buscarhistoricoNetwork(tarea)" ng-disabled="loading">
+                                    <i class="fa fa-search" aria-hidden="true"></i>
+                                </button>
+                            </b>&nbsp;
+                        </ul>
+                    </div>
+                </div>
+                <div class="table-responsive animated bounceInRight">
+                    <table class="table small table-striped table-condensed table-bordered">
+                        <thead class="table-header">
+                            <tr>
+                                <th>Ticket</th>
+                                <th>Tecnología</th>
+                                <th>Region</th>
+                                <th>Tipo orden</th>
+                                <th>Doc Técnico</th>
+                                <th>Nom Técnico</th>
+                                <th>Teléfono</th>
+                                <th>Observación Técnico</th>
+                                <th>Respuesta soporte</th>
+                                <th>Tipo Acción</th>
+                                <th>Tipificación</th>
+                                <th>Login</th>
+                                <th>Fecha creación</th>
+                                <th>Fecha respuesta</th>
+                                <th>Fecha marca</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="data in listaRegistros as results">
+                                <td>
+                                    <button type="button" class="btn btn-default btn-xs"
+                                        ng-click="CopyPortaPapeles(data.numero_ticket)" tooltip-placement="top"
+                                        uib-tooltip="Copiar tarea" id=i{{$index}}>{{data.numero_ticket}}
+                                    </button>
+                                </td>
+                                <td><span>{{data.tecnologia}}</span></td>
+                                <td><span>{{data.region}}</span></td>
+                                <td><span>{{data.tipo_orden}}</span></td>
+                                <td><span>{{data.cc_tecnico}}</span></td>
+                                <td><span>{{data.nombre_tecnico}}</span></td>
+                                <td><span>{{data.numero_contacto}}</span></td>
+                                <td>{{data.observacion_tecnico}}</td>
+                                <td>{{data.observacion_asesor}}</td>
+                                <td><span>{{data.tipo_accion}}</span></td>
+                                <td><span>{{data.tipificacion}}</span></td>
+                                <td><span>{{data.login_gestion}}</span></td>
+                                <td><span>{{data.fecha_ingreso}}</span></td>
+                                <td><span>{{data.fecha_marca}}</span></td>
+                                <td><span>{{data.fecha_gestion}}</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center">
+                    <ul uib-pagination class="pagination-sm" total-items="totalItems" ng-model="currentPage"
+                        ng-change="pageChanged()" items-per-page="pageSize" max-size="5" boundary-links="true"
+                        rotate="true" previous-text="&#8672;" next-text="&#8674;" first-text="Primero"
+                        last-text="Último"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="HistoricoModal" class="modal fullscreen-modal fade" role="dialog">
+        <div class="modal-dialog modal-lg" style="width: 96%">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        &times;
+                    </button>
+                    <h4 class="modal-title">Histórico Network</h4>
+                </div>
+                <div class="modal-body">
+                    <table class="table small table-hover table-condensed table-bordered">
+                        <thead class="table-header">
+                            <tr>
+                                <th>Ticket</th>
+                                <th>Tecnología</th>
+                                <th>Region</th>
+                                <th>Tipo orden</th>
+                                <th>Doc Técnico</th>
+                                <th>Nom Técnico</th>
+                                <th>Teléfono</th>
+                                <th>Observación Técnico</th>
+                                <th>Respuesta soporte</th>
+                                <th>Tipo Acción</th>
+                                <th>Tipificación</th>
+                                <th>Login</th>
+                                <th>Fecha creación</th>
+                                <th>Fecha respuesta</th>
+                                <th>Fecha marca</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="data in historicoDatos">
+                                <td><span>{{data.numero_ticket}}</span></td>
+                                <td><span>{{data.tecnologia}}</span></td>
+                                <td><span>{{data.region}}</span></td>
+                                <td><span>{{data.tipo_orden}}</span></td>
+                                <td><span>{{data.cc_tecnico}}</span></td>
+                                <td><span>{{data.nombre_tecnico}}</span></td>
+                                <td><span>{{data.numero_contacto}}</span></td>
+                                <td>{{data.observacion_tecnico}}</td>
+                                <td>{{data.observacion_asesor}}</td>
+                                <td><span>{{data.tipo_accion}}</span></td>
+                                <td><span>{{data.tipificacion}}</span></td>
+                                <td><span>{{data.login_gestion}}</span></td>
+                                <td><span>{{data.fecha_ingreso}}</span></td>
+                                <td><span>{{data.fecha_marca}}</span></td>
+                                <td><span>{{data.fecha_gestion}}</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" ng-disabled="contact_form.$invalid" class="btn btn-info" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br>

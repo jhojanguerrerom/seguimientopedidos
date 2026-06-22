@@ -1,0 +1,33 @@
+name: mamp-seguimientopedidos
+
+services:
+  web:
+    # build: .
+    image: mamp-image:1.0.0
+    platform: linux/amd64
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www/html/seguimientopedidos
+      - ./php-conf.ini:/usr/local/etc/php/conf.d/php-conf.ini
+    environment:
+      - TZ=America/Bogota
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: "128m"
+    hostname: mamp-seguimientopedidos
+    networks:
+      network-sevice-global:
+        ipv4_address: 172.19.0.246
+
+networks:
+  network-sevice-global:
+    driver: bridge
+    external: true
+    ipam:
+      config:
+        - subnet: 172.19.0.0/24
+          ip_range: 172.19.0.0/24
+          gateway: 172.19.0.1

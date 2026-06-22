@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="seguimientopedidos">
+<head>
+    <meta charset="UTF-8">
+    <meta content="notranslate" name="google"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <base href="/seguimientopedidos/">
+    <link href="css/select2.min.css" rel="stylesheet"/>
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <link href="img/favicon.ico" rel="shortcut icon" type="image/ico"/>
+    <link href="css/angularjs-datetime-picker.css" rel="stylesheet"/>
+    <link href="css/ui-grid.min.css" rel="stylesheet" type="text/css"/>
+    <link href="js/sweetalert/sweetalert2.min.css" rel="stylesheet">
+    <link href="css/bootstrap-3.4.1.min.css" rel="stylesheet">
+    <link href="css/style.css?v=3" rel="stylesheet" type="text/css"/>
+    <title ng-bind="tituloPagina"></title>
+</head>
+
+<body class="bodis">
+<cookie></cookie>
+<ng-view>
+</ng-view>
+
+<div class="loader-container">
+    <div class="loader"></div>
+</div>
+
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/bootstrap-3.4.1.min.js"></script>
+<script src="js/select2.min.js"></script>
+
+<script src="js/sweetalert/sweetalert2.min.js"></script>
+
+<script src="js/angular/angular.min.js"></script>
+<script src="js/angular/angular-route.min.js"></script>
+<script src="js/angular/angular-cookies.min.js"></script>
+<script src="js/angular/angular-animate.js"></script>
+<script src="js/angular/angular-touch.min.js"></script>
+<script src="js/angular-filter.js"></script>
+
+<script src="js/select2.js"></script>
+
+<script lang="javascript" src="js/xlsx.full.min.js"></script>
+
+<script src="js/ui-bootstrap-tpls.js"></script>
+<script src="js/ui-bootstrap.js"></script>
+
+<script src="js/Chart-2.9.4.min.js"></script>
+<script ng-if="robcastro==1" src="js/chartjs-plugin-datalabels.js"></script>
+<script src="js/angular.min.js"></script>
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>-->
+
+<script src="node_modules/html2canvas/dist/html2canvas.js"></script>
+<script src="js/angular-chart.min.js"></script>
+
+<!--app-->
+<script src="app/app.js?v=4"></script>
+<script src="routes.js?v=1"></script>
+<script src="app/constant.js"></script>
+<script src="app/directives/directives.js"></script>
+<script src="app/filter/filter.js"></script>
+<script src="app/login.js?v=13"></script>
+<script src="app/activacion_toip.js?v=1"></script>
+<script src="app/etp.js?v=2"></script>
+<script src="app/graficos/graficoToip.js"></script>
+<script src="app/graficos/graficoEtp.js"></script>
+<script src="app/graficos/graficoGpon.js"></script>
+<script src="app/graficos/graficoMn.js"></script>
+<script src="app/graficos/graficoQuejas.js"></script>
+<script src="app/graficos/kpi_contingencia.js"></script>
+<script src="app/graficos/ruteo.js"></script>
+<script src="app/graficos/rgu.js"></script>
+<script src="app/graficos/tiempos.js"></script>
+<script src="app/usuarios.js?v=1"></script>
+<script src="app/mesas_nacionales.js?v=1"></script>
+<script src="app/validacionesApp.js?v=2"></script>
+<script src="app/gestionContingencias.js"></script>
+<script src="app/registros-contingencias.js"></script>
+<script src="app/contingencias.js"></script>
+<script src="app/actividades.js"></script>
+<script src="app/registroSoporteGpon.js"></script>
+<script src="app/conteoConsulta.js"></script>
+<script src="app/quejasGo.js?v=1"></script>
+<script src="app/quejasGo2.js?v=1"></script>
+<script src="app/registroEquipo.js"></script>
+<script src="app/registrosEtp.js"></script>
+<script src="app/registros.js"></script>
+<script src="app/gestionVentasInstaleTiendas.js"></script>
+<script src="app/contrasenasClick.js?v=1"></script>
+<script src="app/gestionCodigoIncompleto.js"></script>
+<script src="app/registrosCodigoIncompleto.js"></script>
+<script src="app/gestionSoporteGpon.js?v=4"></script>
+<script src="app/messaOffline.js"></script>
+<script src="app/registrosOffline.js"></script>
+<script src="app/sara.js"></script>
+<script src="app/novedadesVisita.js"></script>
+<script src="app/menuPerfil.js"></script>
+<script src="app/supervisor.js?v=2"></script>
+<script src="app/recuperar-login.js"></script>
+<script src="app/registro-fallas.js?v=1"></script>
+<script src="app/clasificador-geco.js"></script>
+<script src="app/network.js"></script>
+<script src="app/registrosNetwork.js"></script>
+<script src="app/registrosNetworkFiltradoTap.js"></script>
+<!--fin app-->
+
+<!--<script src="js/angular/angular-recaptcha.min.js"></script>
+<script async
+        defer src="https://www.google.com/recaptcha/api.js?onload=vcRecaptchaApiLoaded&render=explicit"></script>-->
+<script src="js/angularjs-datetime-picker.min.js"></script>
+<script src="js/angular-file-upload.js"></script>
+<script src="js/angularjs-dropdown-multiselect.js"></script>
+<script src="js/ui-bootstrap-custom-tpls-2.4.0.min.js"></script>
+<script src="js/angular-ui.js"></script>
+<script src="js/ui-grid.min.js"></script>
+<script src="js/ui-grid.core.js"></script>
+<script src="js/ui-grid.language.es.min.js"></script>
+<script src="js/ui-grid.exporter.min.js"></script>
+<script src="js/ui-grid.pagination.min.js"></script>
+<script src="js/ui-grid.auto-resize.min.js"></script>
+
+<script src="js/ui-grid.edit.js"></script>
+<script src="js/vfs_fonts.js"></script>
+<script src="js/lodash.min.js"></script>
+<script src="js/jszip.min.js"></script>
+<script src="js/excel-builder.dist.js"></script>
+<script src="js/swfobject.js"></script>
+<script src="js/downloadify.min.js"></script>
+
+<script src="js/jcs-auto-validate.js"></script>
+
+</body>
+
+</html>

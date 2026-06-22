@@ -1,0 +1,337 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading nav navbar-default">
+                    <ul class="nav nav-tabs">
+                        <li class="active">
+                            <a data-toggle="tab" href="/#gestion"> Gestión</a>
+                        </li>
+                        <li>
+                            <a data-toggle="tab" href="/#registros"> Registros / Auditoria</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content">
+                    <div id="gestion" class="tab-pane fade in active">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table">
+                                    <br>
+                                    <ul class="nav navbar-nav pull-left">
+                                        <li>
+                                            &nbsp;
+                                            &nbsp;
+                                            <b>Gestión ETP</b> <span class="badge badge-default">{{Items}}</span>
+                                        </li>
+                                        <li>
+                                            <div class="dameTarea" style="margin-left: 7px;margin-top: -5px;">
+                                                <button class="btn btn-sm btn-info" ng-click="damePedidoetp()">Dame
+                                                    Tarea <i class="fa fa-briefcase"
+                                                             aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+                                        </li>
+
+                                        <li>
+                                            &nbsp;
+                                            <button type="button" class="btn btn-default btn-xs"
+                                                    ng-click="recargaPageGestion()" title="Actualizar"
+                                                    data-toggle="tooltip" data-placement="top" ng-disabled="loading">
+                                                <i class="fa fa-refresh" aria-hidden="true"></i>
+                                            </button>
+                                        </li>
+                                        &nbsp;
+                                    </ul>
+                                    <br><br>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover table-condensed small">
+                                            <thead class="table-header">
+                                            <tr>
+                                                <th class="text-center" rowspan="2"
+                                                    ng-if="perfil === '11' || perfil === '16'">Mar.
+                                                </th>
+                                                <th class="text-center"><span>Login</span></th>
+                                                <th class="text-center"><span>Tarea</span></th>
+                                                <th class="text-center"><span>Arpón</span></th>
+                                                <th class="text-center"><span>Nap</span></th>
+                                                <th class="text-center"><span>Hilo</span></th>
+                                                <th class="text-center"><span>Tipo Soporte</span></th>
+                                                <th class="text-center"><span>Número Contacto</span></th>
+                                                <th class="text-center"><span>Nombre Contacto</span></th>
+                                                <th class="text-center"><span>Replanteo</span></th>
+                                                <th class="text-center"><span>Ver +</span></i></th>
+                                                <th class="text-center"><span>Tipificación</span></th>
+                                                <th class="text-center"><span>Tipificación 2</span></th>
+                                                <th class="text-center"><span>Fecha Creación</span></th>
+                                                <th class="text-center"><span>Observación tec.</span></th>
+                                                <th class="text-center"><span>Acción</span></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr ng-repeat="data in datos" ng-class="{  'danger' : data.counter > 3}">
+                                                <td ng-if="perfil === '11' || perfil === '16'">
+                                                    <div ng-show="data.id_soporte">
+                                                        <input type="checkbox" ng-model="data.bloqueo"
+                                                               name="bloqueo" id="bloqueo"
+                                                               ng-click="marcarEngestion(data)"
+                                                               ng-checked="data.status_soporte == 1">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion == galletainfo.login">{{data.login_gestion}}</span>
+                                                    <span class="label label-primary label-xsmall"
+                                                          ng-if="data.login_gestion != galletainfo.login">{{data.login_gestion}}</span>
+                                                </td>
+                                                <!-- Fin ocultar el login gestión -->
+                                                <td>{{data.tarea}}</td>
+                                                <td>{{data.arpon}}</td>
+                                                <td>{{data.nap}}</td>
+                                                <td>{{data.hilo}}</td>
+                                                <td>{{data.accion}}</td>
+                                                <td>{{data.numero_contacto}}</td>
+                                                <td>{{data.nombre_contacto}}</td>
+                                                <td>{{data.replanteo}}</td>
+                                                <td style="display: flex;justify-content: center;">
+                                                    <button popover-placement="left" ng-click="ver_masss(data)"
+                                                            uib-popover-html="dataContent"
+                                                            popover-title="Ver mas" type="button"
+                                                            class="btn btn-default btn-xs" tooltip-placement="top"
+                                                            uib-tooltip="Ver mas">
+                                                        <i class="fa fa-plus" aria-hidden="true"></i>
+                                                    </button>
+                                                </td>
+                                                <td class="text-center">
+                                                    <select ng-model="data.tipificaciones"
+                                                            class="btn btn-default btn-xs grupo-select" multiple
+                                                            ui-select2="groupSetup" name="tipificaciones"
+                                                            id="tipificaciones{{data.id_soporte}}">
+                                                        <option value="">Seleccionar</option>
+                                                        <option value="Actualizar Infra">Actualizar Infra</option>
+                                                        <option value="Configurar VLAN">Configurar VLAN</option>
+                                                        <option value="Aprovisionar">Aprovisionar</option>
+                                                        <option value="Cambio equipo">Cambio equipo</option>
+                                                        <option value="Contingencia">Contingencia</option>
+                                                        <option value="Red ocupada">Red ocupada</option>
+                                                        <option value="Puertos Lan">Puertos Lan</option>
+                                                        <option value="Validación general">Validación general</option>
+                                                        <option value="Nap Trocado">Nap Trocado</option>
+                                                        <option value="Reenvió Registros">Reenvió Registros</option>
+                                                        <option value="IP navegación">IP navegación</option>
+                                                        <option value="Pendiente por cobertura">Pendiente por
+                                                            cobertura
+                                                        </option>
+                                                        <option value="Solicitud innecesaria">Solicitud innecesaria
+                                                        </option>
+                                                        <option value="Configurar WIFI">Configurar WIFI</option>
+                                                        <option value="Código de completo">Código de completo</option>
+                                                        <option value="Código incompleto">Código de incompleto</option>
+                                                        <option value="Código de geocerca">Código de geocerca</option>
+                                                        <option value="Cierre con llamada">Cierre con llamada</option>
+                                                        <option value="Soporte técnico">Soporte técnico</option>
+                                                    </select>
+                                                </td>
+
+                                                <td>
+                                                    <select ng-model="data.tipificaciones2"
+                                                            class="btn btn-default btn-xs grupo-select"
+                                                            name="tipificaciones2" id="tipificacion{{data.id_soporte}}"
+                                                            style="width:100px">
+                                                        <option value="">Seleccionar</option>
+                                                        <option value="Finalizado">Finalizado</option>
+                                                        <option value="Incompleto">Incompleto</option>
+                                                        <option value="Devuelto al técnico">Devuelto al técnico</option>
+                                                    </select>
+                                                </td>
+                                                <td>{{data.fecha_crea}}</td>
+                                                <td class="text-center">
+                                                    <button popover-placement="left" ng-disabled="!data.login_gestion"
+                                                            uib-popover="{{data.observacion_terreno}}"
+                                                            tooltip-placement="top" uib-tooltip="Observación técnico"
+                                                            type="button" class="btn btn-default btn-xs">
+                                                        <i class="fa fa-commenting" aria-hidden="true"></i>
+                                                    </button>
+                                                    <!-- <button type="button" class="btn btn-default btn-xs" title="Observación técnico" ng-click="ver_mas(data.observacion)">
+                                                      <i class="fa fa-commenting" aria-hidden="true"></i>
+                                                    </button> -->
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-default btn-xs"
+                                                            tooltip-placement="top"
+                                                            uib-tooltip="Guardar" ng-click="GuardarETP(data)">
+                                                        <i class="fa fa-edit" aria-hidden="true"></i>
+                                                    </button>
+
+                                                    <div style="display: inline-block;"
+                                                         ng-show="data.alerta === 'TRUE'">
+                                                        <button type="button" class="btn btn-default btn-xs"
+                                                                data-toggle="modal" data-backdrop="static"
+                                                                ng-hide="data.alerta == 'FALSE'" tooltip-placement="top"
+                                                                uib-tooltip="La tarea ya pasó por etp anteriormente {{data.counter }} Veces, por favor validar!">
+                                                            <i class="fa fa-exclamation"
+                                                               ng-class="{'parpadeo-rojo': data.counter > 3, 'red': data.counter > 0}"
+                                                               aria-hidden="true"> </i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULO DE REGISTROS -->
+                    <div id="registros" class="tab-pane fade">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <br>
+                                <ul class="nav navbar-nav pull-left">
+                                    &nbsp;
+                                    <li>
+                                        &nbsp;
+                                        &nbsp;
+                                        <b>Registros ETP</b> <span class="badge badge-default">{{totalItems}}</span>
+                                    </li>
+
+                                    <li>
+                                        &nbsp;
+                                        <input style="width: 130px" type="text" name="fechaini" id="fechaini"
+                                               class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                               ng-model="ETP.fechaini"
+                                               placeholder="Fecha Inicial" datetime-picker="" date-only
+                                               date-format="yyyy-MM-dd"
+                                               autocomplete="off"/>
+                                        <i class="fa fa-calendar fa-fw"></i>
+                                        <input style="width: 130px" type="text" name="fechafin" id="fechafin"
+                                               class="btn btn-default btn-xs ng-pristine ng-valid ng-touched"
+                                               ng-model="ETP.fechafin"
+                                               placeholder="Fecha Final" datetime-picker="" date-only
+                                               date-format="yyyy-MM-dd"
+                                               autocomplete="off"/>
+                                        <i class="fa fa-calendar fa-fw"></i>
+
+                                        <!--<button type="button" class="btn btn-default btn-xs" ng-click="registrosETP(ETP)"
+                                                ng-disabled="loading">
+                                            <i class="fa fa-search-plus" aria-hidden="true"></i>
+                                        </button>-->
+
+                                        <b>
+                                            <input type="text" name="pedido" id="pedido" class="btn btn-default btn-xs"
+                                                   ng-model="ETP.pedido"
+                                                   placeholder="Buscar pedido" autocomplete="off"/>&nbsp;
+                                            <button type="button" class="btn btn-default btn-xs"
+                                                    ng-click="detallePedido(ETP)"
+                                                    title="Buscar" data-toggle="tooltip" data-placement="left"
+                                                    ng-disabled="loading">
+                                                <i class="fa fa-search" aria-hidden="true"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-success btn-xs"
+                                                    title="Exportar Registros"
+                                                    ng-click="csvETP(ETP)" ng-disabled="loading" title="Exportar"
+                                                    tooltip data-placement="top">
+                                                <i class="fa fa-cloud-download" aria-hidden="true"> </i>
+                                            </button>&nbsp;
+
+
+                                        </b>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="btn btn-default btn-xs" ng-click="recargaPage()"
+                                                title="Actualizar"
+                                                data-toggle="tooltip" data-placement="top" ng-disabled="loading">
+                                            <i class="fa fa-refresh" aria-hidden="true"></i>
+                                        </button>
+                                    </li>
+                                    &nbsp;
+                                </ul>
+                                <br>
+                                <br>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered small">
+                                        <thead class="table-header">
+                                        <tr>
+                                            <th>Login</th>
+                                            <th>Pedido</th>
+                                            <th>Tarea</th>
+                                            <th>Region</th>
+                                            <th>Hora ingreso</th>
+                                            <th>Hora marca</th>
+                                            <th>Hora gestión</th>
+                                            <th>Tipificación 1</th>
+                                            <th>Tipificación 2</th>
+                                            <th class="text-center" rowspan="2"><span>Replanteo</span></th>
+                                            <th>Obs. tec.</th>
+                                            <th>Obs. Asesor</th>
+                                            <th><span>Ver +</span></i></th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="data in datosTerminados">
+                                            <td>{{data.login_gestion}}</td>
+                                            <td>
+                                                <button type="button" class="btn btn-default btn-xs"
+                                                        ng-click="CopyPortaPapeles(data.unepedido)"
+                                                        tooltip-placement="top"
+                                                        uib-tooltip="Copiar pedido" id=p{{$index}}>{{data.unepedido}}
+                                                </button>
+                                            </td>
+                                            <td>{{data.tarea}}</td>
+                                            <td>{{data.unemunicipio}}</td>
+                                            <td>{{data.fecha_crea}}</td>
+                                            <td>{{data.fecha_marca}}</td>
+                                            <td>{{data.fecha_gestion}}</td>
+                                            <td>{{data.tipificaciones}}</td>
+                                            <td>{{data.tipificaciones2}}</td>
+                                            <td>{{data.replanteo}}</td>
+                                            <td class="text-center">
+                                                <button popover-placement="left"
+                                                        uib-popover="{{data.observacion_terreno}}"
+                                                        tooltip-placement="top" uib-tooltip="Observación técnico"
+                                                        type="button" class="btn btn-default btn-xs">
+                                                    <i class="fa fa-commenting" aria-hidden="true"></i>
+                                                </button>
+                                            </td>
+                                            <td class="text-center">
+                                                <button popover-placement="left"
+                                                        uib-popover="{{data.observacionesGestion}}"
+                                                        tooltip-placement="top" uib-tooltip="Observación asesor"
+                                                        type="button" class="btn btn-default btn-xs">
+                                                    <i class="fa fa-commenting" aria-hidden="true"></i>
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button popover-placement="left" ng-click="ver_mas2(data)"
+                                                        uib-popover-html="dataContent"
+                                                        popover-title="Ver mas" type="button"
+                                                        class="btn btn-default btn-xs" tooltip-placement="top"
+                                                        uib-tooltip="Ver mas">
+                                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                                </button>
+                                            </td>
+
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="text-center">
+                                    <ul uib-pagination class="pagination-sm" total-items="totalItems"
+                                        ng-model="currentPage"
+                                        ng-change="pageChanged()" items-per-page="pageSize" max-size="5"
+                                        boundary-links="true" rotate="true"
+                                        previous-text="&#8672;" next-text="&#8674;" first-text="Primero"
+                                        last-text="Último"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br>
