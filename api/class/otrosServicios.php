@@ -1267,10 +1267,10 @@ class otrosServicios
     public function guardaTecnico($data)
     {
         try {
-            if ($data['password'] !== $data['passwordc']) {
-                $res = array('state' => false, 'msj' => 'El campo contraseña y confirmar contraseña no coinciden');
-                return $res;
-            }
+            // if ($data['password'] !== $data['passwordc']) {
+            //     $res = array('state' => false, 'msj' => 'El campo contraseña y confirmar contraseña no coinciden');
+            //     return $res;
+            // }
 
             $emp = $this->_DB->prepare("SELECT * FROM empresas where id = :i");
             $emp->execute(array(':i' => $data['empresa']));
@@ -1285,7 +1285,7 @@ class otrosServicios
 
             } else {
                 require_once 'Constants.php';
-                $stmt = $this->_DB->prepare("INSERT INTO tecnicos ( identificacion, nombre, empresa, ciudad, celular, contrato, region, login_click, PASSWORD, estado, password_click, pass_apk, perfil )
+                $stmt = $this->_DB->prepare("INSERT INTO tecnicos ( identificacion, nombre, empresa, ciudad, celular, contrato, region, login_click, estado, perfil )
                                                 VALUES
                                                     (:identificacion,
                                                     upper( :nombre),
@@ -1295,10 +1295,7 @@ class otrosServicios
                                                     :contrato,
                                                     :region,
                                                     :login_click,
-                                                    :PASSWORD,
                                                     :estado,
-                                                    aes_encrypt( :password_click, '" . CLAVE_ENCRYPT . "'),
-                                                    :pass_apk,
                                                     :perfil)");
                 $stmt->execute(array(
                     ':identificacion' => $data['identificacion'],
@@ -1309,10 +1306,7 @@ class otrosServicios
                     ':contrato' => $contrato,
                     ':region' => $data['region'],
                     ':login_click' => $data['login'],
-                    ':PASSWORD' => md5($data['password']),
                     ':estado' => 1,
-                    ':password_click' => $data['psw_click'],
-                    ':pass_apk' => $data['password'],
                     ':perfil' => $data['perfil']
                 ));
 

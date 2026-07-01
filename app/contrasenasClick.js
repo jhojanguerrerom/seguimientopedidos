@@ -260,65 +260,65 @@
                 return;
             }
 
-            if (!t.password) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña es requerida",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!t.password) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña es requerida",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (t.password.length < 6) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe tener al menos 6 caracteres",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (t.password.length < 6) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe tener al menos 6 caracteres",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (!/[A-Z]/.test(t.password)) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe contener al menos una mayúscula",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!/[A-Z]/.test(t.password)) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe contener al menos una mayúscula",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (!/[a-z]/.test(t.password)) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe contener al menos una minúscula",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!/[a-z]/.test(t.password)) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe contener al menos una minúscula",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (!/\d/.test(t.password)) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe contener al menos un número",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!/\d/.test(t.password)) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe contener al menos un número",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (t.password !== t.passwordc) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "El campo contraseña y confirmar contraseña no son iguales",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (t.password !== t.passwordc) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "El campo contraseña y confirmar contraseña no son iguales",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
             t.usuario_crea = $rootScope.login
             services.myService(t, 'otrosServiciosCtrl.php', 'guardaTecnico').then((data) => {
@@ -409,9 +409,9 @@
         $scope.tecnicoGuarda.empresa = items.empresa;
         $scope.tecnicoGuarda.region = items.CIUDAD;
         $scope.tecnicoGuarda.login = items.login_Click;
-        $scope.tecnicoGuarda.password = items.pass_apk;
-        $scope.tecnicoGuarda.passwordc = items.pass_apk;
-        $scope.tecnicoGuarda.psw_click = items.pass_clic;
+        //$scope.tecnicoGuarda.password = items.pass_apk;
+        //$scope.tecnicoGuarda.passwordc = items.pass_apk;
+        //$scope.tecnicoGuarda.psw_click = items.pass_clic;
         $scope.tecnicoGuarda.estado = items.estado;
         $scope.tecnicoGuarda.perfil = items.perfil;
         $scope.enviaForm = function (t) {
@@ -426,65 +426,65 @@
                 return;
             }
 
-            if (!t.password) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña es requerida",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!t.password) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña es requerida",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (t.password.length < 6) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe tener al menos 6 caracteres",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (t.password.length < 6) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe tener al menos 6 caracteres",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (!/[A-Z]/.test(t.password)) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe contener al menos una mayúscula",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!/[A-Z]/.test(t.password)) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe contener al menos una mayúscula",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (!/[a-z]/.test(t.password)) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe contener al menos una minúscula",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!/[a-z]/.test(t.password)) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe contener al menos una minúscula",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (!/\d/.test(t.password)) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "La contraseña debe contener al menos un número",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (!/\d/.test(t.password)) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "La contraseña debe contener al menos un número",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
-            if (t.password !== t.passwordc) {
-                Swal({
-                    type: "info",
-                    title: "Oops...",
-                    text: "El campo contraseña y confirmar contraseña no son iguales",
-                    timer: 4000,
-                });
-                return;
-            }
+            // if (t.password !== t.passwordc) {
+            //     Swal({
+            //         type: "info",
+            //         title: "Oops...",
+            //         text: "El campo contraseña y confirmar contraseña no son iguales",
+            //         timer: 4000,
+            //     });
+            //     return;
+            // }
 
             t.usuario_crea = $rootScope.login
             services.myService(t, 'otrosServiciosCtrl.php', 'actualizaTecnico').then((data) => {
