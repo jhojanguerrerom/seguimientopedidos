@@ -1740,7 +1740,7 @@ class Contingencia
             if ($valApp[8]['valida'] === 'activa') {
                 $sql = "SELECT tarea, pedido
                 FROM contingencias
-                WHERE 1 = 1 AND finalizado IS NULL AND grupo IN ( 'TV', 'INTER' ) AND logincontingencia = :login AND uneSourceSystem != 'S&C'
+                WHERE 1 = 1 AND finalizado IS NULL AND grupo IN ( 'TV', 'INTER' ) AND logincontingencia = :login
                 GROUP BY tarea, pedido;";
                 $stmt = $this->_DB->prepare($sql);
                 //$stmt = $this->_DB->prepare("SELECT * FROM contingencias WHERE 1 = 1 AND finalizado IS NULL AND grupo IN ( 'TV', 'INTER' ) AND logincontingencia = :login");
@@ -1758,7 +1758,6 @@ class Contingencia
             WHERE c.finalizado IS NULL AND c.finalizadoPortafolio IS NULL 
             -- AND c.pedido <> '' 
             AND grupo IN ( 'TV', 'INTER' ) AND logincontingencia IS NULL
-            AND c.uneSourceSystem != 'S&C'
             GROUP BY c.tarea, c.pedido, c.producto, c.horagestion
             ORDER BY c.horagestion
             LIMIT 1;");
@@ -1776,7 +1775,7 @@ class Contingencia
                 WHEN (SELECT COUNT(*) FROM contingencias c1 WHERE c1.pedido = c.pedido AND c1.horagestion >= DATE_SUB( CURDATE(), INTERVAL 10 DAY ) AND c1.finalizado = 'OK' ) > 0 THEN 'TRUE' 
                 ELSE 'FALSE' 
             END alerta
-            FROM contingencias c where c.engestion = 0 and c.finalizado is null and c.tarea = '$tarea' and c.producto = '$producto' AND c.uneSourceSystem != 'S&C'";
+            FROM contingencias c where c.engestion = 0 and c.finalizado is null and c.tarea = '$tarea' and c.producto = '$producto'";
 
             $rst = $this->_DB->query($query);
             $rst->execute();

@@ -2266,6 +2266,10 @@ app.run([
             {ID: 11, EMPRESA: "Techcom"},
             {ID: 12, EMPRESA: "FSCR"},
             {ID: 13, EMPRESA: "Conectar"},
+            {ID: 14, EMPRESA: "Cobra"},
+            {ID: 15, EMPRESA: "Comfica"},
+            {ID: 16, EMPRESA: "Opegin"},
+            {ID: 17, EMPRESA: "Dominion"},
         ];
 
         $rootScope.procesosoffline = [

@@ -89,6 +89,18 @@ try {
             case "Conectar";
                 $empresa = 13;
                 break;
+            case "Cobra";
+                $empresa = 14;
+                break;
+            case "Comfica";
+                $empresa = 15;
+                break;
+            case "Opegin";
+                $empresa = 16;
+                break;
+            case "Dominion";
+                $empresa = 17;
+                break;
         }
 
         $stmt = $conn->prepare("SELECT identificacion FROM tecnicos where identificacion = :identificacion");
