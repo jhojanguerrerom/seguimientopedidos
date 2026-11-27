@@ -30,8 +30,7 @@ class utils
 
             $entries = preg_split('[, ]', $_SERVER['HTTP_X_FORWARDED_FOR']);
 
-            reset($entries);
-            while (list(, $entry) = each($entries)) {
+            foreach ($entries as $entry) {
                 $entry = trim($entry);
                 if (preg_match("/^([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)/", $entry, $ip_list)) {
                     $private_ip = [

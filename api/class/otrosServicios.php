@@ -96,7 +96,7 @@ class otrosServicios
                 $servtek = [];
 
                 while ($row = $sql->fetchAll(PDO::FETCH_ASSOC)) {
-                    $row['regional'] = utf8_encode($row['regional']);
+                    $row['regional'] = mb_convert_encoding($row['regional'], 'UTF-8', 'ISO-8859-1');
                     $label = $row['regional'];
                     $resultadodptoContrato[] = $row;
                     $deptoeia = $row['EIA'];
@@ -131,7 +131,7 @@ class otrosServicios
                 $contratos = [];
 
                 while ($row = $query->fetchAll(PDO::FETCH_ASSOC)) {
-                    $label = utf8_encode($row['contratista']);
+                    $label = mb_convert_encoding($row['contratista'], 'UTF-8', 'ISO-8859-1');
                     $rescontrato = $row['SI'];
 
                     $contratos[] = ["label" => "$label", "value" => "$rescontrato"];
@@ -716,8 +716,8 @@ class otrosServicios
                     $query = $this->_DB->query("UPDATE nps SET gestion_dolores ='1' WHERE idnps='$idgestion_dolores' ");
                     $query->execute();
 
-                    $row['municipio'] = utf8_encode($row['municipio']);
-                    $row['departamento'] = utf8_encode($row['departamento']);
+                    $row['municipio'] = mb_convert_encoding($row['municipio'], 'UTF-8', 'ISO-8859-1');
+                    $row['departamento'] = mb_convert_encoding($row['departamento'], 'UTF-8', 'ISO-8859-1');
                     $resultado[] = $row;
                 }
                 $response = [$resultado, 201];
@@ -1085,7 +1085,7 @@ class otrosServicios
                 $resultadoDepartamento = [];
 
                 while ($row = $sqlDepartamento->fetchAll(PDO::FETCH_ASSOC)) {
-                    $row['regional'] = utf8_encode($row['regional']);
+                    $row['regional'] = mb_convert_encoding($row['regional'], 'UTF-8', 'ISO-8859-1');
                     $resultadoDepartamento[] = $row;
                 }
 

@@ -24,14 +24,14 @@ class bfObservacion
 						AND (FechaGestionDespacho BETWEEN ('$hoy 00:00:00') AND ('$hoy 23:59:59') OR fechagestionAsesor BETWEEN ('$hoy 00:00:00') AND ('$hoy 23:59:59'))
 				");
 
-        $rst = $this->connseguimiento->query(utf8_decode($query));
+        $rst = $this->connseguimiento->query(mb_convert_encoding($query, 'ISO-8859-1', 'UTF-8'));
 
         if ($rst->num_rows > 0) {
 
             $resultado = array();
 
             while ($row = $rst->fetch_assoc()) {
-                $row['observacionAsesor'] = utf8_encode($row['observacionAsesor']);
+                $row['observacionAsesor'] = mb_convert_encoding($row['observacionAsesor'], 'UTF-8', 'ISO-8859-1');
                 $resultado[] = $row;
             }
             $this->response($this->json(array($resultado)), 201);

@@ -134,7 +134,7 @@ class otherServicesFour
                     $pedido_id    = $row['PEDIDO_CRM'];
                     $pendiente    = $row['descripcion'];
                     $departamento = $row['departamento'];
-                    $observacion  = utf8_encode($row['observacion']);
+                    $observacion  = mb_convert_encoding($row['observacion'], 'UTF-8', 'ISO-8859-1');
 
                     //////////////////Consulta en click si el pedido encontrado en pendi_insta se encuentra en estado Finalizada
                     $sqlbuscarBrutal = $this->_DB->prepare("select PedidoDespacho
@@ -267,8 +267,8 @@ class otherServicesFour
                 }
                 foreach ($sqlagendamineto->fetchAll(PDO::FETCH_ASSOC) as $row) {
                     $resultadoagenda[]         = $row;
-                    $row['OBSERVACION_FENIX']  = utf8_encode($row['OBSERVACION_FENIX']);
-                    $row['OBSERVACION_GESTOR'] = utf8_encode($row['OBSERVACION_GESTOR']);
+                    $row['OBSERVACION_FENIX']  = mb_convert_encoding($row['OBSERVACION_FENIX'], 'UTF-8', 'ISO-8859-1');
+                    $row['OBSERVACION_GESTOR'] = mb_convert_encoding($row['OBSERVACION_GESTOR'], 'UTF-8', 'ISO-8859-1');
                 }
 
                 $resultadosclick = $queryclick->fetchAll(PDO::FETCH_ASSOC);
